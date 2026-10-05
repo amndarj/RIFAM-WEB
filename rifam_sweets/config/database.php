@@ -1,14 +1,14 @@
 <?php
-$host = "localhost";
-$db   = "toko_roti";
-$user = "root";
-$pass = "";
 
-$conn = new mysqli($host, $user, $pass, $db);
+$con = mysqli_connect(
+    "localhost",
+    "root",
+    "",
+    "toko_roti"
+);
 
-if ($conn->connect_error) {
-    die("Koneksi database gagal: " . $conn->connect_error);
+if (!$con) {
+    die("Koneksi database gagal: " . mysqli_connect_error());
 }
 
-$conn->set_charset("utf8mb4");
 ?>
