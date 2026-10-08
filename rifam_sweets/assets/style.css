@@ -1,1067 +1,471 @@
-/* ==================================================
-   GLOBAL
-================================================== */
-
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
-body {
-    font-family: 'Poppins', sans-serif;
-    background-color: #fffdf7;
-    color: #2d3748;
-}
-
-a {
-    text-decoration: none;
-}
-
-
-/* ==================================================
-   NAVBAR
-================================================== */
-
-.navbar-custom {
-    background-color: #1b5e20;
-    min-height: 72px;
-    padding: 8px 0;
-}
-
-.navbar-brand {
-    color: #ffffff !important;
-    font-size: 24px;
-    font-weight: 700;
-}
-
-.navbar-brand span {
-    color: #ffb300;
-}
-
-.nav-link {
-    color: #ffffff !important;
-    font-weight: 500;
-    font-size: 14px;
-    margin: 0 2px;
-    padding: 9px 12px !important;
-    border-radius: 6px;
-    transition: 0.3s;
-}
-
-.nav-link:hover,
-.nav-link.active {
-    background-color: rgba(255, 255, 255, 0.13);
-    color: #ffffff !important;
-}
-
-.btn-navbar {
-    background-color: #ffb300;
-    color: #1b5e20;
-    border: none;
-    border-radius: 8px;
-    padding: 9px 17px;
-    font-size: 13px;
-    font-weight: 700;
-    text-decoration: none;
-}
-
-.btn-navbar:hover {
-    background-color: #ffa000;
-    color: #1b5e20;
-}
-
-
-/* ==================================================
-   GLOBAL BUTTON
-================================================== */
-
-.btn-yellow {
-    background-color: #ffb300;
-    color: #2d3748;
-    border: none;
-    padding: 14px 24px;
-    border-radius: 7px;
-    font-size: 17px;
-    font-weight: 700;
-    text-decoration: none;
-    display: inline-block;
-    transition: 0.3s;
-}
-
-.btn-yellow:hover {
-    background-color: #ffa000;
-    color: #2d3748;
-    transform: translateY(-2px);
-}
-
-.btn-outline-white {
-    background-color: transparent;
-    color: white;
-    border: 2px solid white;
-    padding: 12px 24px;
-    border-radius: 7px;
-    font-size: 17px;
-    font-weight: 700;
-    text-decoration: none;
-    display: inline-block;
-    transition: 0.3s;
-}
-
-.btn-outline-white:hover {
-    background-color: white;
-    color: #2d3748;
-}
-
-
-/* ==================================================
-   FOOTER
-================================================== */
-
-footer {
-    background-color: #2d3748;
-    color: white;
-    padding: 35px 0;
-    text-align: center;
-}
-
-footer h3 {
-    font-weight: 800;
-    margin-bottom: 10px;
-}
-
-footer p {
-    color: #e8f5e9;
-    margin: 0;
-}
-
-/* ==================================================
-   INDEX / BERANDA
-================================================== */
-
-.hero {
-    min-height: 660px;
-    display: flex;
-    align-items: center;
-
-    background-image:
-        linear-gradient(
-            rgba(0, 0, 0, 0.35),
-            rgba(0, 0, 0, 0.35)
-        ),
-        url("../image/hero.jpg");
-
-    background-size: cover;
-    background-position: center;
-    background-repeat: no-repeat;
-}
-
-.hero-content {
-    color: white;
-    max-width: 720px;
-    padding: 90px 0;
-}
-
-.hero-small-title {
-    color: #ffb300;
-    font-size: 25px;
-    font-weight: 600;
-    font-style: italic;
-    margin-bottom: 12px;
-}
-
-.hero-title {
-    font-size: 58px;
-    font-weight: 800;
-    line-height: 1;
-    letter-spacing: -1.5px;
-    margin-bottom: 22px;
-}
-
-.hero-text {
-    font-size: 20px;
-    line-height: 1.7;
-    max-width: 650px;
-    margin-bottom: 30px;
-}
-
-.hero-buttons {
-    display: flex;
-    gap: 14px;
-    flex-wrap: wrap;
-}
-
-.section {
-    padding: 90px 0;
-}
-
-.section-label {
-    color: #1b5e20;
-    font-size: 17px;
-    font-weight: 800;
-    text-transform: uppercase;
-    margin-bottom: 8px;
-}
-
-.section-title {
-    color: #2d3748;
-    font-size: 46px;
-    font-weight: 900;
-    line-height: 1.15;
-    letter-spacing: -0.8px;
-    margin-bottom: 15px;
-}
-
-.section-description {
-    color: #5f6b63;
-    font-size: 17px;
-    line-height: 1.7;
-    max-width: 680px;
-    margin-bottom: 40px;
-}
-
-
-/* ==================================================
-   BERANDA - PRODUCT
-================================================== */
-
-.product-card {
-    background: #ffffff;
-    border: 1px solid #e8eee9;
-    border-radius: 12px;
-    overflow: hidden;
-    height: 100%;
-    transition: 0.25s ease;
-}
-
-.product-card:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 12px 28px rgba(27, 94, 32, 0.10);
-}
-
-
-.product-image {
-    width: 100%;
-    height: 220px;
-    object-fit: cover;
-    display: block;
-}
-
-.product-content {
-    padding: 20px;
-}
-
-.product-category {
-    color: #1b5e20;
-    font-size: 13px;
-    font-weight: 800;
-    text-transform: uppercase;
-    margin-bottom: 8px;
-}
-
-.product-name {
-    font-size: 23px;
-    font-weight: 800;
-    color: #2d3748;
-    margin-bottom: 8px;
-}
-
-.product-description {
-    color: #5f6b63;
-    line-height: 1.6;
-    font-size: 15px;
-    display: -webkit-box;
-    -webkit-line-clamp: 2;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
-    min-height: 48px;
-}
-
-.product-price {
-    color: #1b5e20;
-    font-size: 19px;
-    font-weight: 800;
-    margin-top: 15px;
-}
-
-
-/* ==================================================
-   BERANDA - PROMO
-================================================== */
-
-.promo-section {
-    background-color: #1b5e20;
-    padding: 90px 0;
-}
-
-.promo-section .section-label {
-    color: #ffb300;
-}
-
-.promo-section .section-title {
-    color: white;
-}
-
-.promo-section .section-description {
-    color: #e1eee7;
-}
-
-.promo-card {
-    background-color: white;
-    border-radius: 16px;
-    overflow: hidden;
-    height: 100%;
-}
-
-.promo-image {
-    width: 100%;
-    height: 220px;
-    object-fit: cover;
-    display: block;
-}
-
-.promo-content {
-    padding: 25px;
-}
-
-.promo-badge {
-    display: inline-block;
-    background-color: #1b5e20;
-    color: white;
-    padding: 6px 12px;
-    border-radius: 20px;
-    font-size: 13px;
-    font-weight: 800;
-    margin-bottom: 12px;
-}
-
-.promo-title {
-    color: #2d3748;
-    font-size: 25px;
-    font-weight: 900;
-    margin-bottom: 8px;
-}
-
-.promo-product {
-    color: #1b5e20;
-    font-weight: 700;
-    margin-bottom: 10px;
-}
-
-.promo-description {
-    color: #5f6b63;
-    line-height: 1.6;
-}
-
-
-/* ==================================================
-   BERANDA - WHY US
-================================================== */
-
-.why-box {
-    background-color: #e8f5e9;
-    border-radius: 18px;
-    padding: 35px 25px;
-    text-align: center;
-    height: 100%;
-}
-
-.why-icon {
-    font-size: 42px;
-    margin-bottom: 15px;
-}
-
-.why-box h3 {
-    font-size: 22px;
-    font-weight: 800;
-    margin-bottom: 10px;
-}
-
-.why-box p {
-    color: #5f6b63;
-    line-height: 1.6;
-    margin: 0;
-}
-
-
-/* ==================================================
-   BERANDA - CONTACT CTA
-================================================== */
-
-.contact-section {
-    padding: 90px 0;
-}
-
-.contact-box {
-    background-color: #e8f5e9;
-    border-radius: 20px;
-    padding: 55px;
-    text-align: center;
-}
-
-.contact-box h2 {
-    color: #2d3748;
-    font-size: 40px;
-    font-weight: 900;
-    margin-bottom: 15px;
-}
-
-.contact-box p {
-    color: #5f6b63;
-    font-size: 17px;
-    line-height: 1.7;
-    max-width: 650px;
-    margin: 0 auto 25px;
-}
-
-
-
-/* ==================================================
-   KATALOG
-================================================== */
-
-.catalog-header {
-    padding: 45px 0 35px;
-    background-color: #fffdf7;
-}
-
-.catalog-header-grid {
-    display: grid;
-    grid-template-columns: 1.25fr 0.75fr;
-    align-items: center;
-    gap: 45px;
-}
-
-.catalog-title {
-    color: #2f352f;
-    font-family: 'Poppins', sans-serif;
-    font-size: 44px;
-    font-weight: 700;
-    line-height: 1.15;
-    letter-spacing: -0.8px;
-    margin-bottom: 28px;
-}
-
-.catalog-intro {
-    align-self: center;
-}
-
-.catalog-intro p {
-    color: #66736a;
-    font-size: 16px;
-    line-height: 1.7;
-    max-width: 430px;
-    margin: 0;
-}
-
-
-/* SEARCH */
-
-.catalog-search {
-    position: relative;
-    width: 320px;
-}
-
-.catalog-search input {
-    width: 100%;
-    height: 48px;
-    border: 1px solid #dbe8dc;
-    border-radius: 24px;
-    background-color: #ffffff;
-    padding: 0 18px 0 45px;
-    font-family: 'Poppins', sans-serif;
-    font-size: 14px;
-    color: #2f352f;
-    outline: none;
-}
-
-.catalog-search input::placeholder {
-    color: #89948d;
-}
-
-.catalog-search input:focus {
-    border-color: #1b5e20;
-    box-shadow: 0 0 0 3px rgba(27, 94, 32, 0.08);
-}
-
-.search-icon {
-    position: absolute;
-    left: 17px;
-    top: 50%;
-    transform: translateY(-50%);
-    z-index: 2;
-    font-size: 14px;
-}
-
-
-/* FILTER */
-
-.catalog-filter {
-    display: flex;
-    justify-content: flex-start;
-    align-items: center;
-    gap: 8px;
-    flex-wrap: wrap;
-    margin-top: 28px;
-    padding-left: 0;
-}
-
-.category-filter {
-    display: inline-block;
-    padding: 9px 17px;
-    border: 1px solid #dbe8dc;
-    background-color: #ffffff;
-    color: #2f352f;
-    border-radius: 22px;
-    text-decoration: none;
-    font-family: 'Poppins', sans-serif;
-    font-size: 13px;
-    font-weight: 600;
-    transition: 0.2s ease;
-}
-
-.category-filter:hover,
-.category-filter.active {
-    background-color: #1b5e20;
-    border-color: #1b5e20;
-    color: #ffffff;
-}
-
-
-/* PRODUCTS */
-
-.catalog-products {
-    background-color: #fffdf7;
-    padding: 15px 0 80px;
-}
-
-.catalog-card {
-    height: 100%;
-    background-color: #ffffff;
-    border: 1px solid #e4ebe5;
-    border-radius: 14px;
-    overflow: hidden;
-    transition: 0.25s ease;
-}
-
-.catalog-card:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 10px 25px rgba(27, 94, 32, 0.09);
-}
-
-.catalog-image-wrapper {
-    height: 245px;
-    background-color: #f7faf7;
-    overflow: hidden;
-}
-
-.catalog-image {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
-}
-
-.catalog-no-image {
-    width: 100%;
-    height: 100%;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    color: #718070;
-    font-size: 14px;
-}
-
-
-/* CARD CONTENT */
-
-.catalog-card-body {
-    padding: 19px;
-}
-
-.catalog-category {
-    display: inline-block;
-    background-color: #e8f5e9;
-    color: #1b5e20;
-    border-radius: 18px;
-    padding: 5px 10px;
-    font-size: 10px;
-    font-weight: 700;
-    text-transform: uppercase;
-    margin-bottom: 10px;
-}
-
-.catalog-product-name {
-    color: #2f352f;
-    font-family: 'Poppins', sans-serif;
-    font-size: 19px;
-    font-weight: 700;
-    margin-bottom: 8px;
-    line-height: 1.3;
-}
-
-.catalog-product-description {
-    color: #66736a;
-    font-size: 13px;
-    line-height: 1.6;
-    min-height: 42px;
-    display: -webkit-box;
-    -webkit-line-clamp: 2;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
-    margin-bottom: 17px;
-}
-
-.catalog-card-bottom {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 10px;
-}
-
-.catalog-price {
-    color: #1b5e20;
-    font-size: 15px;
-    font-weight: 700;
-}
-
-.catalog-detail-btn {
-    border: none;
-    background: none;
-    color: #1b5e20;
-    font-family: 'Poppins', sans-serif;
-    font-size: 13px;
-    font-weight: 700;
-    padding: 0;
-    cursor: pointer;
-}
-
-.catalog-detail-btn span {
-    margin-left: 3px;
-}
-
-.catalog-detail-btn:hover {
-    color: #144718;
-}
-
-
-/* MODAL DETAIL */
-
-.catalog-detail-modal {
-    border: none;
-    border-radius: 16px;
-    overflow: hidden;
-}
-
-.catalog-detail-modal .modal-header {
-    border-bottom: 1px solid #e4ebe5;
-    padding: 18px 22px;
-}
-
-.catalog-detail-modal .modal-body {
-    padding: 25px;
-}
-
-.detail-category {
-    display: inline-block;
-    background-color: #e8f5e9;
-    color: #1b5e20;
-    border-radius: 18px;
-    padding: 5px 10px;
-    font-size: 10px;
-    font-weight: 700;
-    text-transform: uppercase;
-    margin-bottom: 10px;
-}
-
-.detail-product-name {
-    font-family: 'Poppins', sans-serif;
-    color: #2f352f;
-    font-size: 28px;
-    font-weight: 700;
-    margin-bottom: 6px;
-}
-
-.detail-product-price {
-    color: #1b5e20;
-    font-size: 20px;
-    font-weight: 700;
-    margin-bottom: 17px;
-}
-
-.detail-product-description {
-    color: #66736a;
-    font-size: 14px;
-    line-height: 1.7;
-    margin-bottom: 22px;
-}
-
-.detail-information {
-    border-top: 1px solid #e4ebe5;
-}
-
-.detail-information-row {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    gap: 25px;
-    padding: 12px 0;
-    border-bottom: 1px solid #e4ebe5;
-    font-size: 14px;
-}
-
-.detail-information-row strong {
-    color: #2f352f;
-}
-
-.detail-information-row span {
-    color: #66736a;
-    text-align: right;
-    max-width: 65%;
-}
-
-.stock-available {
-    color: #1b5e20 !important;
-    font-weight: 700;
-}
-
-.stock-empty {
-    color: #b84a3c !important;
-    font-weight: 700;
-}
-
-.catalog-empty {
-    background-color: #f1f6f1;
-    border-radius: 14px;
-    padding: 55px 20px;
-    text-align: center;
-}
-
-.catalog-empty h3 {
-    font-family: 'Poppins', sans-serif;
-    font-size: 22px;
-    font-weight: 700;
-    color: #2f352f;
-    margin-bottom: 8px;
-}
-
-.catalog-empty p {
-    color: #66736a;
-    font-size: 14px;
-    margin: 0;
-}
-
-
-/* ==================================================
-   RESPONSIVE KATALOG
-================================================== */
-
+/* ================================================== GLOBAL ================================================== */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: 'Poppins', sans-serif; background-color: #fffdf7; color: #2d3748; }
+a { text-decoration: none; }
+
+/* ================================================== NAVBAR ================================================== */ .navbar-custom { min-height: 72px; padding: 8px 0; background-color: #1b5e20; }
+.navbar-custom .container { display: flex; align-items: center; }
+.navbar-brand { display: inline-flex; align-items: center; gap: 9px; color: #ffffff !important; font-size: 24px; font-weight: 600; white-space: nowrap; }
+.navbar-brand img { width: 34px; height: 34px; object-fit: contain; display: block; filter: brightness(0) saturate(100%) invert(70%) sepia(98%) saturate(1000%) hue-rotate(360deg) brightness(102%) contrast(101%); }
+.navbar-logo { display: block; width: 34px; height: 34px; background-color: #ffb300; -webkit-mask: url("../image/logo.png") center / contain no-repeat; mask: url("../image/logo.png") center / contain no-repeat; flex-shrink: 0; }
+.navbar-brand span { color: #ffb300; }
+.navbar-nav { align-items: center; gap: 2px; }
+.nav-link { padding: 9px 12px !important; margin: 0; border-radius: 7px; color: #ffffff !important; font-size: 14px; font-weight: 500; line-height: 1.2; transition: 0.2s ease; }
+.nav-link:hover, .nav-link.active { background-color: rgba(255, 255, 255, 0.13); color: #ffffff !important; }
+.btn-navbar { display: inline-flex; align-items: center; justify-content: center; margin-left: 12px; padding: 9px 17px; border: none; border-radius: 8px; background-color: #ffb300; color: #1b5e20; font-size: 13px; font-weight: 700; line-height: 1.2; text-decoration: none; white-space: nowrap; transition: 0.2s ease; }
+.btn-navbar:hover { background-color: #ffa000; color: #1b5e20; }
+.btn-navbar img { width: 18px; height: 18px; object-fit: contain; margin-right: 7px; display: block; }
 @media (max-width: 991px) {
-
-    .catalog-header-grid {
-        grid-template-columns: 1fr;
-        gap: 25px;
-    }
-
-    .catalog-title {
-        font-size: 38px;
-    }
-
-    .catalog-filter {
-        margin-top: 22px;
-    }
-
-    .catalog-search {
-        width: 100%;
-        max-width: 380px;
-    }
-
+    .navbar-custom .container { align-items: center; }
+    .navbar-collapse { padding: 12px 0 8px; }
+    .navbar-nav { align-items: stretch; gap: 2px; }
+    .nav-link { padding: 10px 12px !important; }
+    .btn-navbar { width: 100%; margin: 10px 0 0; }
 }
 
+/* ================================================== GLOBAL BUTTON ================================================== */ /* ================================================== GLOBAL BUTTON ================================================== */ .btn-yellow { background-color: #ffb300; color: #2d3748; border: none; padding: 14px 24px; border-radius: 7px; font-size: 17px; font-weight: 700; text-decoration: none; display: inline-block; transition: 0.3s; }
+.btn-yellow:hover { background-color: #ffa000; color: #2d3748; transform: translateY(-2px); }
+.btn-outline-white { background-color: transparent; color: white; border: 2px solid white; padding: 12px 24px; border-radius: 7px; font-size: 17px; font-weight: 700; text-decoration: none; display: inline-block; transition: 0.3s; }
+.btn-outline-white:hover { background-color: white; color: #2d3748; }
+.btn-outline-white img { width: 18px; height: 18px; object-fit: contain; margin-right: 7px; vertical-align: middle; }
+
+/* ================================================== FOOTER ================================================== */ footer { background-color: #2d3748; color: white; padding: 35px 0; text-align: center; }
+
+footer h3 { font-size: 28px; font-weight: 600; margin-bottom: 10px; }
+footer p { color: #e8f5e9; margin: 0; }
+
+/* ================================================== INDEX / BERANDA ================================================== */ .hero { min-height: 660px; display: flex; align-items: center; background-image: linear-gradient( rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0.35) ), url("../image/hero.jpg"); background-size: cover; background-position: center; background-repeat: no-repeat; }
+.hero-content { color: white; max-width: 720px; padding: 90px 0; }
+.hero-small-title { color: #ffb300; font-size: 25px; font-weight: 600; font-style: italic; margin-bottom: 12px; }
+.hero-title { font-size: 58px; font-weight: 600; line-height: 1; letter-spacing: -1.5px; margin-bottom: 22px; }
+.hero-text { font-size: 20px; line-height: 1.7; max-width: 650px; margin-bottom: 30px; }
+.hero-buttons { display: flex; gap: 14px; flex-wrap: wrap; }
+.section { padding: 90px 0; }
+.section-label { color: #1b5e20; font-size: 17px; font-weight: 800; text-transform: uppercase; margin-bottom: 8px; }
+.section-title { color: #2d3748; font-size: 46px; font-weight: 600; line-height: 1.15; letter-spacing: -0.8px; margin-bottom: 15px; }
+.section-description { color: #5f6b63; font-size: 17px; line-height: 1.7; max-width: 680px; margin-bottom: 40px; }
+
+/* ================================================== BERANDA - PRODUCT ================================================== */ .product-card { background: #ffffff; border: 1px solid #e8eee9; border-radius: 12px; overflow: hidden; height: 100%; transition: 0.25s ease; }
+.product-card:hover { transform: translateY(-4px); box-shadow: 0 12px 28px rgba(27, 94, 32, 0.10); }
+.product-image { width: 100%; height: 220px; object-fit: cover; display: block; }
+.product-content { padding: 20px; }
+.product-category { color: #1b5e20; font-size: 13px; font-weight: 800; text-transform: uppercase; margin-bottom: 8px; }
+.product-name { font-size: 23px; font-weight: 800; color: #2d3748; margin-bottom: 8px; }
+.product-description { color: #5f6b63; line-height: 1.6; font-size: 15px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; min-height: 48px; }
+.product-price { color: #1b5e20; font-size: 19px; font-weight: 800; margin-top: 15px; }
+
+/* ================================================== BERANDA - PROMO ================================================== */ .promo-section { background-color: #1b5e20; padding: 90px 0; }
+.promo-section .section-label { color: #ffb300; }
+.promo-section .section-title { color: white; }
+.promo-section .section-description { color: #e1eee7; }
+.promo-card { background-color: white; border-radius: 16px; overflow: hidden; height: 100%; }
+.promo-image { width: 100%; height: 220px; object-fit: cover; display: block; }
+.promo-content { padding: 25px; }
+.promo-badge { display: inline-block; background-color: #1b5e20; color: white; padding: 6px 12px; border-radius: 20px; font-size: 13px; font-weight: 800; margin-bottom: 12px; }
+.promo-title { color: #2d3748; font-size: 25px; font-weight: 900; margin-bottom: 8px; }
+.promo-product { color: #1b5e20; font-weight: 700; margin-bottom: 10px; }
+.promo-description { color: #5f6b63; line-height: 1.6; }
+.promo-description-light { color: #e1eee7; }
+
+/* ================================================== BERANDA - WHY US ================================================== */ .why-box { background-color: #e8f5e9; border-radius: 18px; padding: 35px 25px; text-align: center; height: 100%; }
+.why-icon { font-size: 42px; margin-bottom: 15px; }
+.why-box h3 { font-size: 22px; font-weight: 800; margin-bottom: 10px; }
+.why-box p { color: #5f6b63; line-height: 1.6; margin: 0; }
+
+/* ================================================== BERANDA - CONTACT CTA ================================================== */ .contact-section { padding: 90px 0; }
+.contact-box { background-color: #e8f5e9; border-radius: 20px; padding: 55px; text-align: center; }
+.contact-box h2 { color: #2d3748; font-size: 40px; font-weight: 900; margin-bottom: 15px; }
+.contact-box p { color: #5f6b63; font-size: 17px; line-height: 1.7; max-width: 650px; margin: 0 auto 25px; }
+
+/* ================================================== KATALOG ================================================== */ .catalog-header { padding: 45px 0 35px; background-color: #fffdf7; }
+.catalog-header-grid { display: grid; grid-template-columns: 1.25fr 0.75fr; align-items: center; gap: 45px; }
+.catalog-title { color: #2f352f; font-family: 'Poppins', sans-serif; font-size: 44px; font-weight: 700; line-height: 1.15; letter-spacing: -0.8px; margin-bottom: 28px; }
+.catalog-intro { align-self: center; }
+.catalog-intro p { color: #66736a; font-size: 16px; line-height: 1.7; max-width: 430px; margin: 0; }
+
+/* SEARCH */ .catalog-search { position: relative; width: 320px; }
+.catalog-search input { width: 100%; height: 48px; border: 1px solid #dbe8dc; border-radius: 24px; background-color: #ffffff; padding: 0 18px 0 45px; font-family: 'Poppins', sans-serif; font-size: 14px; color: #2f352f; outline: none; }
+.catalog-search input::placeholder { color: #89948d; }
+.catalog-search input:focus { border-color: #1b5e20; box-shadow: 0 0 0 3px rgba(27, 94, 32, 0.08); }
+.search-icon { position: absolute; left: 17px; top: 50%; transform: translateY(-50%); z-index: 2; font-size: 14px; }
+
+/* FILTER */ .catalog-filter { display: flex; justify-content: flex-start; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 28px; padding-left: 0; }
+.category-filter { display: inline-block; padding: 9px 17px; border: 1px solid #dbe8dc; background-color: #ffffff; color: #2f352f; border-radius: 22px; text-decoration: none; font-family: 'Poppins', sans-serif; font-size: 13px; font-weight: 600; transition: 0.2s ease; }
+.category-filter:hover, .category-filter.active { background-color: #1b5e20; border-color: #1b5e20; color: #ffffff; }
+
+/* PRODUCTS */ .catalog-products { background-color: #fffdf7; padding: 15px 0 80px; }
+.catalog-card { height: 100%; background-color: #ffffff; border: 1px solid #e4ebe5; border-radius: 14px; overflow: hidden; transition: 0.25s ease; }
+.catalog-card:hover { transform: translateY(-4px); box-shadow: 0 10px 25px rgba(27, 94, 32, 0.09); }
+.catalog-image-wrapper { height: 245px; background-color: #f7faf7; overflow: hidden; }
+.catalog-image { width: 100%; height: 100%; object-fit: cover; display: block; }
+.catalog-no-image { width: 100%; height: 100%; display: flex; justify-content: center; align-items: center; color: #718070; font-size: 14px; }
+
+/* CARD CONTENT */ .catalog-card-body { padding: 19px; }
+.catalog-category { display: inline-block; background-color: #e8f5e9; color: #1b5e20; border-radius: 18px; padding: 5px 10px; font-size: 10px; font-weight: 700; text-transform: uppercase; margin-bottom: 10px; }
+.catalog-product-name { color: #2f352f; font-family: 'Poppins', sans-serif; font-size: 19px; font-weight: 700; margin-bottom: 8px; line-height: 1.3; }
+.catalog-product-description { color: #66736a; font-size: 13px; line-height: 1.6; min-height: 42px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; margin-bottom: 17px; }
+.catalog-card-bottom { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.catalog-price { color: #1b5e20; font-size: 15px; font-weight: 700; }
+.catalog-detail-btn { border: none; background: none; color: #1b5e20; font-family: 'Poppins', sans-serif; font-size: 13px; font-weight: 700; padding: 0; cursor: pointer; }
+.catalog-detail-btn span { margin-left: 3px; }
+.catalog-detail-btn:hover { color: #144718; }
+
+/* MODAL DETAIL */ .catalog-detail-modal { border: none; border-radius: 16px; overflow: hidden; }
+.catalog-detail-modal .modal-header { border-bottom: 1px solid #e4ebe5; padding: 18px 22px; }
+.catalog-detail-modal .modal-body { padding: 25px; }
+.detail-category { display: inline-block; background-color: #e8f5e9; color: #1b5e20; border-radius: 18px; padding: 5px 10px; font-size: 10px; font-weight: 700; text-transform: uppercase; margin-bottom: 10px; }
+.detail-product-name { font-family: 'Poppins', sans-serif; color: #2f352f; font-size: 28px; font-weight: 700; margin-bottom: 6px; }
+.detail-product-price { color: #1b5e20; font-size: 20px; font-weight: 700; margin-bottom: 17px; }
+.detail-product-description { color: #66736a; font-size: 14px; line-height: 1.7; margin-bottom: 22px; }
+.detail-information { border-top: 1px solid #e4ebe5; }
+.detail-information-row { display: flex; justify-content: space-between; align-items: flex-start; gap: 25px; padding: 12px 0; border-bottom: 1px solid #e4ebe5; font-size: 14px; }
+.detail-information-row strong { color: #2f352f; }
+.detail-information-row span { color: #66736a; text-align: right; max-width: 65%; }
+.stock-available { color: #1b5e20 !important; font-weight: 700; }
+.stock-empty { color: #b84a3c !important; font-weight: 700; }
+.catalog-empty { background-color: #f1f6f1; border-radius: 14px; padding: 55px 20px; text-align: center; }
+.catalog-empty h3 { font-family: 'Poppins', sans-serif; font-size: 22px; font-weight: 700; color: #2f352f; margin-bottom: 8px; }
+.catalog-empty p { color: #66736a; font-size: 14px; margin: 0; }
+
+/* ================================================== RESPONSIVE KATALOG ================================================== */ @media (max-width: 991px) { .catalog-header-grid { grid-template-columns: 1fr; gap: 25px; } .catalog-title { font-size: 38px; } .catalog-filter { margin-top: 22px; } .catalog-search { width: 100%; max-width: 380px; } }
 @media (max-width: 576px) {
-
-    .catalog-header {
-        padding: 40px 0 25px;
-    }
-
-    .catalog-title {
-        font-size: 32px;
-    }
-
-    .catalog-intro p {
-        font-size: 14px;
-    }
-
-    .catalog-image-wrapper {
-        height: 230px;
-    }
-
-    .catalog-product-name {
-        font-size: 18px;
-    }
-
-    .detail-product-name {
-        font-size: 24px;
-    }
-
+    .catalog-header { padding: 40px 0 25px; }
+    .catalog-title { font-size: 32px; }
+    .catalog-intro p { font-size: 14px; }
+    .catalog-image-wrapper { height: 230px; }
+    .catalog-product-name { font-size: 18px; }
+    .detail-product-name { font-size: 24px; }
 }
 
-/* ==================================================
-   PROMO PAGE
-================================================== */
+/* ================================================== PROMO PAGE ================================================== */ .promo-header { padding: 55px 0 35px; background-color: #fffdf7; }
+.promo-header-grid { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 40px; align-items: center; }
+.promo-title-main { color: #2f352f; font-family: 'Poppins', sans-serif; font-size: 44px; font-weight: 700; line-height: 1.15; letter-spacing: -0.8px; margin-bottom: 15px; }
+.promo-description-main { color: #66736a; font-size: 16px; line-height: 1.7; max-width: 600px; margin: 0; }
+.promo-highlight { background-color: #e8f5e9; border-radius: 14px; padding: 22px 25px; }
+.promo-highlight-title { color: #1b5e20; font-size: 12px; font-weight: 700; text-transform: uppercase; margin-bottom: 6px; }
+.promo-highlight-text { color: #2f352f; font-family: 'Poppins', sans-serif; font-size: 19px; font-weight: 700; line-height: 1.4; margin: 0; }
 
-.promo-header {
-    padding: 55px 0 35px;
-    background-color: #fffdf7;
-}
+/* ================================================== PROMO LIST ================================================== */ .promo-page-section { padding: 20px 0 80px; background-color: #fffdf7; }
+.promo-page-card { height: 100%; background-color: #ffffff; border: 1px solid #e4ebe5; border-radius: 14px; overflow: hidden; transition: 0.25s ease; }
+.promo-page-card:hover { transform: translateY(-4px); box-shadow: 0 10px 25px rgba(27, 94, 32, 0.09); }
 
-.promo-header-grid {
-    display: grid;
-    grid-template-columns: 1.2fr 0.8fr;
-    gap: 40px;
-    align-items: center;
-}
+/* IMAGE */ .promo-page-image-wrapper { height: 220px; background-color: #f7faf7; overflow: hidden; }
+.promo-page-image { width: 100%; height: 100%; object-fit: cover; display: block; }
+.promo-page-no-image { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; color: #718070; font-size: 14px; }
 
-.promo-title-main {
-    color: #2f352f;
-    font-family: 'Poppins', sans-serif;
-    font-size: 44px;
-    font-weight: 700;
-    line-height: 1.15;
-    letter-spacing: -0.8px;
-    margin-bottom: 15px;
-}
+/* CONTENT */ .promo-page-card-body { padding: 20px; }
+.promo-page-badge { display: inline-block; background-color: #1b5e20; color: #ffffff; border-radius: 16px; padding: 5px 10px; font-size: 11px; font-weight: 700; margin-bottom: 11px; }
+.promo-page-title { color: #2f352f; font-family: 'Poppins', sans-serif; font-size: 20px; font-weight: 700; line-height: 1.3; margin-bottom: 7px; }
+.promo-page-product { color: #1b5e20; font-weight: 700; font-size: 14px; margin-bottom: 10px; }
+.promo-page-description { color: #66736a; font-size: 13px; line-height: 1.65; margin-bottom: 17px; }
 
-.promo-description-main {
-    color: #66736a;
-    font-size: 16px;
-    line-height: 1.7;
-    max-width: 600px;
-    margin: 0;
-}
+/* PERIOD */ .promo-period { background-color: #fff3cd; border-radius: 9px; padding: 10px 12px; color: #596653; font-size: 12px; line-height: 1.5; }
+.promo-period strong { color: #2f352f; }
 
-.promo-highlight {
-    background-color: #e8f5e9;
-    border-radius: 14px;
-    padding: 22px 25px;
-}
+/* CTA */ .promo-cta { margin-top: 17px; }
+.btn-promo { display: inline-block; background-color: #ffb300; color: #1b5e20; padding: 9px 17px; border-radius: 7px; font-family: 'Poppins', sans-serif; font-size: 13px; font-weight: 700; text-decoration: none; transition: 0.2s ease; }
+.btn-promo:hover { background-color: #ffa000; color: #1b5e20; }
 
-.promo-highlight-title {
-    color: #1b5e20;
-    font-size: 12px;
-    font-weight: 700;
-    text-transform: uppercase;
-    margin-bottom: 6px;
-}
+/* EMPTY */ .promo-empty { background-color: #f1f6f1; border-radius: 14px; padding: 55px 20px; text-align: center; }
+.promo-empty h3 { color: #2f352f; font-family: 'Poppins', sans-serif; font-size: 22px; font-weight: 700; margin-bottom: 8px; }
+.promo-empty p { color: #66736a; font-size: 14px; margin: 0; }
 
-.promo-highlight-text {
-    color: #2f352f;
-    font-family: 'Poppins', sans-serif;
-    font-size: 19px;
-    font-weight: 700;
-    line-height: 1.4;
-    margin: 0;
-}
-
-
-/* ==================================================
-   PROMO LIST
-================================================== */
-
-.promo-page-section {
-    padding: 20px 0 80px;
-    background-color: #fffdf7;
-}
-
-.promo-page-card {
-    height: 100%;
-    background-color: #ffffff;
-    border: 1px solid #e4ebe5;
-    border-radius: 14px;
-    overflow: hidden;
-    transition: 0.25s ease;
-}
-
-.promo-page-card:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 10px 25px rgba(27, 94, 32, 0.09);
-}
-
-
-/* IMAGE */
-
-.promo-page-image-wrapper {
-    height: 220px;
-    background-color: #f7faf7;
-    overflow: hidden;
-}
-
-.promo-page-image {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
-}
-
-.promo-page-no-image {
-    width: 100%;
-    height: 100%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: #718070;
-    font-size: 14px;
-}
-
-
-/* CONTENT */
-
-.promo-page-card-body {
-    padding: 20px;
-}
-
-.promo-page-badge {
-    display: inline-block;
-    background-color: #1b5e20;
-    color: #ffffff;
-    border-radius: 16px;
-    padding: 5px 10px;
-    font-size: 11px;
-    font-weight: 700;
-    margin-bottom: 11px;
-}
-
-.promo-page-title {
-    color: #2f352f;
-    font-family: 'Poppins', sans-serif;
-    font-size: 20px;
-    font-weight: 700;
-    line-height: 1.3;
-    margin-bottom: 7px;
-}
-
-.promo-page-product {
-    color: #1b5e20;
-    font-weight: 700;
-    font-size: 14px;
-    margin-bottom: 10px;
-}
-
-.promo-page-description {
-    color: #66736a;
-    font-size: 13px;
-    line-height: 1.65;
-    margin-bottom: 17px;
-}
-
-
-/* PERIOD */
-
-.promo-period {
-    background-color: #fff3cd;
-    border-radius: 9px;
-    padding: 10px 12px;
-    color: #596653;
-    font-size: 12px;
-    line-height: 1.5;
-}
-
-.promo-period strong {
-    color: #2f352f;
-}
-
-
-/* CTA */
-
-.promo-cta {
-    margin-top: 17px;
-}
-
-.btn-promo {
-    display: inline-block;
-    background-color: #ffb300;
-    color: #1b5e20;
-    padding: 9px 17px;
-    border-radius: 7px;
-    font-family: 'Poppins', sans-serif;
-    font-size: 13px;
-    font-weight: 700;
-    text-decoration: none;
-    transition: 0.2s ease;
-}
-
-.btn-promo:hover {
-    background-color: #ffa000;
-    color: #1b5e20;
-}
-
-
-/* EMPTY */
-
-.promo-empty {
-    background-color: #f1f6f1;
-    border-radius: 14px;
-    padding: 55px 20px;
-    text-align: center;
-}
-
-.promo-empty h3 {
-    color: #2f352f;
-    font-family: 'Poppins', sans-serif;
-    font-size: 22px;
-    font-weight: 700;
-    margin-bottom: 8px;
-}
-
-.promo-empty p {
-    color: #66736a;
-    font-size: 14px;
-    margin: 0;
-}
-
-
-/* ==================================================
-   RESPONSIVE PROMO
-================================================== */
-
-@media (max-width: 991px) {
-
-    .promo-header-grid {
-        grid-template-columns: 1fr;
-        gap: 25px;
-    }
-
-    .promo-title-main {
-        font-size: 38px;
-    }
-
-    .promo-page-image-wrapper {
-        height: 230px;
-    }
-
-}
-
-
+/* ================================================== RESPONSIVE PROMO ================================================== */ @media (max-width: 991px) { .promo-header-grid { grid-template-columns: 1fr; gap: 25px; } .promo-title-main { font-size: 38px; } .promo-page-image-wrapper { height: 230px; } }
 @media (max-width: 576px) {
+    .promo-header { padding: 40px 0 25px; }
+    .promo-title-main { font-size: 32px; }
+    .promo-description-main { font-size: 14px; }
+    .promo-highlight-text { font-size: 17px; }
+    .promo-page-image-wrapper { height: 210px; }
+}
 
-    .promo-header {
-        padding: 40px 0 25px;
-    }
+/* ================================================== HOW TO ORDER / HUBUNGI ================================================== */ .howto-hero { background: radial-gradient( circle at 85% 20%, rgba(255, 179, 0, 0.10), transparent 28% ), radial-gradient( circle at 10% 90%, rgba(232, 245, 233, 0.75), transparent 35% ), #fffdf7; padding: 80px 0 65px; }
+.howto-hero-grid { display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 70px; align-items: center; }
+.howto-hero-content { max-width: 680px; }
+.howto-kicker { color: #1b5e20; font-size: 13px; font-weight: 800; letter-spacing: 1.4px; margin-bottom: 14px; }
+.howto-title { color: #2f352f; font-family: 'Poppins', sans-serif; font-size: 54px; font-weight: 800; line-height: 1.08; letter-spacing: -1.5px; margin-bottom: 22px; }
+.howto-description { color: #657068; font-size: 16px; line-height: 1.8; max-width: 610px; margin-bottom: 24px; }
+.howto-link { display: inline-flex; align-items: center; gap: 8px; color: #1b5e20; font-size: 14px; font-weight: 700; text-decoration: none; transition: 0.2s ease; }
+.howto-link span { font-size: 18px; }
+.howto-link:hover { color: #ffb300; }
+.howto-highlight { position: relative; background: #1b5e20; color: white; border-radius: 24px; padding: 32px; box-shadow: 0 20px 45px rgba(27, 94, 32, 0.16); overflow: hidden; }
+.howto-highlight::after { content: ""; position: absolute; width: 180px; height: 180px; right: -70px; bottom: -90px; border-radius: 50%; background: rgba(255, 179, 0, 0.14); }
+.howto-highlight-top { display: flex; align-items: center; gap: 9px; color: #ffb300; font-size: 11px; font-weight: 800; letter-spacing: 1px; margin-bottom: 22px; }
+.howto-highlight-dot { width: 6px; height: 6px; background: #ffb300; border-radius: 50%; }
+.howto-highlight h2 { position: relative; z-index: 1; font-size: 27px; font-weight: 700; line-height: 1.3; margin-bottom: 12px; }
+.howto-highlight p { position: relative; z-index: 1; color: #e8f5e9; font-size: 14px; line-height: 1.7; margin-bottom: 28px; }
+.howto-mini-steps { position: relative; z-index: 1; display: flex; gap: 9px; }
+.howto-mini-steps span { display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; border: 1px solid rgba(255, 255, 255, 0.22); border-radius: 10px; color: white; font-size: 11px; font-weight: 700; }
 
-    .promo-title-main {
-        font-size: 32px;
-    }
+/* ================================================== PROCESS SECTION ================================================== */ .process-section { background-color: #fffdf7; padding: 30px 0 90px; }
+.process-heading { display: flex; justify-content: space-between; align-items: end; gap: 50px; margin-bottom: 35px; }
+.process-kicker { color: #1b5e20; font-size: 12px; font-weight: 800; letter-spacing: 1.2px; margin-bottom: 8px; }
+.process-heading h2 { color: #2f352f; font-family: 'Poppins', sans-serif; font-size: 34px; font-weight: 700; line-height: 1.2; margin: 0; }
+.process-heading p { color: #6a756e; max-width: 420px; font-size: 14px; line-height: 1.7; margin: 0; }
 
-    .promo-description-main {
-        font-size: 14px;
-    }
+/* PROCESS GRID */ .process-grid { position: relative; display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.process-grid::before { content: ""; position: absolute; top: 34px; left: 10%; right: 10%; height: 1px; background-color: #d8e6da; z-index: 0; }
+.process-card { position: relative; z-index: 1; background-color: white; border: 1px solid #dce8df; border-radius: 16px; padding: 23px; min-height: 270px; transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease; }
+.process-card:hover { transform: translateY(-5px); border-color: #b8d1bb; box-shadow: 0 16px 35px rgba(27, 94, 32, 0.10); }
+.process-card-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px; }
+.process-icon { display: flex; align-items: center; justify-content: center; width: 50px; height: 50px; background-color: #e8f5e9; color: #1b5e20; border-radius: 14px; font-size: 13px; font-weight: 800; }
+.process-arrow { color: #9bad9f; font-size: 18px; }
+.process-card-number { color: #1b5e20; font-size: 10px; font-weight: 800; letter-spacing: 1px; margin-bottom: 7px; }
+.process-card h3 { color: #2f352f; font-size: 20px; font-weight: 700; margin-bottom: 10px; }
+.process-card p { color: #6a756e; font-size: 13px; line-height: 1.7; margin: 0; }
 
-    .promo-highlight-text {
-        font-size: 17px;
-    }
+/* ================================================== INDEX / HERO RESPONSIVE ================================================== */
+@media (max-width:991px) {
+    .hero { min-height:600px; background-position:center; }
+    .hero-content { padding:90px 0 70px; }
+    .hero-title { font-size:48px; }
+    .hero-text { font-size:17px; }
+}
+@media (max-width:576px) {
+    .hero { min-height:600px; background-position:center; }
+    .hero-content { padding:80px 0 70px; }
+    .hero-badge { font-size:11px; padding:7px 13px; margin-bottom:16px; }
+    .hero-small-title { font-size:17px; }
+    .hero-title { font-size:42px; }
+    .hero-text { font-size:16px; line-height:1.6; }
+    .hero-buttons { flex-direction:column; align-items:flex-start; }
+}
 
-    .promo-page-image-wrapper {
-        height: 210px;
-    }
+/* ================================================== TENTANG KAMI ================================================== */
+.about-hero { padding: 90px 0 80px; background: #fffdf7; }
+.about-hero-content { max-width: 900px; }
+.about-label { margin-bottom: 18px; color: #1b5e20; font-size: 13px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+.about-hero p { max-width: 900px; margin: 0; color: #5f6b64; font-size: 18px; line-height: 1.7; }
+.about-story { padding: 90px 0; background: #fffdf7; }
+.about-story-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 70px; align-items: center; }
+.about-story-image { min-height: 500px; overflow: hidden; border-radius: 24px; background: #e8f5e9; }
+.about-story-image img { width: 100%; height: 500px; display: block; object-fit: cover; }
+.about-story-content p { max-width: 600px; margin-bottom: 18px; color: #5f6b64; font-size: 17px; line-height: 1.8; }
+.about-link { display: inline-block; margin-top: 10px; color: #1b5e20; font-size: 16px; font-weight: 700; text-decoration: none; }
+.about-link:hover { color: #ffb300; }
+.about-values { padding: 90px 0; background: #e8f5e9; }
+.about-values-heading { max-width: 700px; }
+.about-values-list { margin-top: 50px; border-top: 1px solid rgba(27,94,32,.2); }
+.about-value { display: grid; grid-template-columns: 80px 1fr; gap: 30px; padding: 32px 0; border-bottom: 1px solid rgba(27,94,32,.2); }
+.about-value-number { color: #1b5e20; font-size: 14px; font-weight: 800; }
+.about-value h3 { margin-bottom: 8px; color: #2d3748; font-size: 26px; font-weight: 700; }
+.about-value p { max-width: 650px; margin: 0; color: #5f6b64; font-size: 16px; line-height: 1.7; }
+.about-quote { padding: 90px 0; background: #fffdf7; }
+.about-quote-box { padding: 70px; border-radius: 28px; background: #1b5e20; }
+.about-quote-box .about-label { color: #ffb300; }
+.about-hero h1 { max-width: 900px; margin-bottom: 24px; color: #2d3748; font-size: 58px; font-weight: 600; line-height: 1.08; letter-spacing: -1.5px; }
+.about-story-content h2 { max-width: 600px; margin-bottom: 24px; color: #2d3748; font-size: 48px; font-weight: 600; line-height: 1.1; letter-spacing: -1px; }
+.about-values-heading h2 { color: #2d3748; font-size: 48px; font-weight: 600; line-height: 1.1; letter-spacing: -1px; }
+.about-quote-box h2 { max-width: 680px; margin-bottom: 30px; color: #fff; font-size: 42px; font-weight: 500; line-height: 1.2; letter-spacing: -0.5px; }
+@media (max-width: 768px) {
+    .about-hero { padding: 65px 0; }
+    .about-hero h1 { font-size: 42px; }
+    .about-hero p { font-size: 16px; }
+    .about-story { padding: 65px 0; }
+    .about-story-grid { grid-template-columns: 1fr; gap: 40px; }
+    .about-story-image { min-height: 350px; }
+    .about-story-image img { height: 350px; }
+    .about-story-content h2 { font-size: 38px; }
+    .about-values { padding: 65px 0; }
+    .about-values-heading h2 { font-size: 38px; }
+    .about-value { grid-template-columns: 50px 1fr; gap: 15px; }
+    .about-value h3 { font-size: 22px; }
+    .about-quote { padding: 65px 0; }
+    .about-quote-box { padding: 40px 28px; border-radius: 20px; }
+    .about-quote-box h2 { font-size: 32px; }
+}
 
+/* ================================================== HUBUNGI - FINAL ================================================== */
+.howto-title { font-size: 46px; font-weight: 600; line-height: 1.12; letter-spacing: -1px; }
+.howto-description { font-size: 16px; font-weight: 400; line-height: 1.7; }
+.process-heading h2 { font-size: 32px; font-weight: 600; }
+.process-card { border-radius: 16px; padding: 23px; }
+.process-card h3 { font-size: 21px; font-weight: 600; }
+.process-card p { font-size: 14px; font-weight: 400; line-height: 1.7; }
+.process-card-number { font-weight: 700; }
+.process-kicker { font-weight: 700; }
+.howto-link { color: #1b5e20; font-size: 15px; font-weight: 600; }
+.howto-link:hover { color: #ffb300; }
+footer h3 { font-size: 28px; font-weight: 600; }
+footer p { font-size: 15px; font-weight: 400; }
+.howto-actions { display: flex; align-items: center; gap: 22px; flex-wrap: wrap; margin-top: 20px; }
+.howto-actions .howto-link { color: #1b5e20; text-decoration: none; }
+.howto-actions .howto-link:hover { color: #ffb300; }
+
+/* ================================================== HUBUNGI - CTA PESAN ================================================== */
+.howto-cta { margin-top: 80px; margin-bottom: 80px; padding: 55px 60px; border: 1px solid #cfe2d1; border-radius: 20px; background: #e8f5e9; }
+.howto-cta .howto-kicker { margin-bottom: 10px; color: #1b5e20; }
+.howto-cta h2 { max-width: 900px; margin-bottom: 12px; color: #2d3748; font-size: 38px; font-weight: 600; line-height: 1.2; letter-spacing: -.5px; }
+.howto-cta p { max-width: 720px; margin: 0; color: #5f6b64; font-size: 16px; line-height: 1.7; }
+.howto-actions { display: flex; align-items: center; gap: 24px; flex-wrap: wrap; margin-top: 22px; }
+.howto-actions .howto-link { color: #1b5e20; font-size: 15px; font-weight: 600; text-decoration: none; }
+.howto-actions .howto-link:hover { color: #ffb300; }
+@media (max-width: 768px) {
+    .howto-cta { margin-top: 60px; margin-bottom: 60px; padding: 35px 25px; }
+    .howto-cta h2 { font-size: 30px; }
+}
+
+/* ================================================== ADMIN ================================================== */
+.admin-bg { min-height:100vh; background:#fffdf7; font-family:'Poppins',sans-serif; color:#2d3748; }
+.admin-login-wrapper { min-height:100vh; display:flex; align-items:center; justify-content:center; padding:40px 20px; }
+.admin-login-box { width:100%; max-width:460px; padding:45px; border:1px solid #e2e8e3; border-radius:20px; background:#fff; box-shadow:0 15px 45px rgba(27,94,32,.08); }
+.admin-logo { display:inline-block; margin-bottom:35px; color:#2d3748; font-size:25px; font-weight:600; text-decoration:none; }
+.admin-logo span { color:#1b5e20; }
+.admin-login-kicker { margin-bottom:8px; color:#1b5e20; font-size:12px; font-weight:700; letter-spacing:.12em; }
+.admin-login-box h1 { margin:0 0 8px; color:#2d3748; font-size:38px; font-weight:600; line-height:1.15; }
+.admin-login-description { margin:0 0 30px; color:#66736b; font-size:15px; line-height:1.6; }
+.admin-alert { margin-bottom:20px; padding:12px 14px; border:1px solid #f1c8c8; border-radius:8px; background:#fff5f5; color:#a33a3a; font-size:13px; }
+.admin-form-group { margin-bottom:18px; }
+.admin-form-group label { display:block; margin-bottom:7px; color:#2d3748; font-size:14px; font-weight:600; }
+.admin-form-group input { width:100%; height:46px; padding:0 14px; border:1px solid #d7ded8; border-radius:8px; outline:none; background:#fff; color:#2d3748; font-family:'Poppins',sans-serif; font-size:14px; transition:.2s ease; }
+.admin-form-group input:focus { border-color:#1b5e20; box-shadow:0 0 0 3px rgba(27,94,32,.1); }
+.admin-login-button { width:100%; height:46px; margin-top:5px; border:0; border-radius:8px; background:#1b5e20; color:#fff; font-family:'Poppins',sans-serif; font-size:14px; font-weight:600; cursor:pointer; transition:.2s ease; }
+.admin-login-button:hover { background:#154d19; }
+.admin-login-hint { margin:18px 0 0; color:#78827c; font-size:12px; text-align:center; }
+.admin-back-link { display:block; margin-top:25px; color:#1b5e20; font-size:13px; font-weight:500; text-align:center; text-decoration:none; }
+.admin-back-link:hover { color:#ffb300; }
+
+@media (max-width:576px) {
+    .admin-login-wrapper { padding:25px 15px; }
+    .admin-login-box { padding:32px 24px; }
+    .admin-login-box h1 { font-size:32px; }
+}
+
+/* ================================================== ADMIN DASHBOARD ================================================== */
+.admin-bg { min-height:100vh; background:#fffdf7; color:#2d3748; font-family:'Poppins',sans-serif; }
+.admin-nav { min-height:70px; background:#1b5e20; }
+.admin-nav-inner { min-height:70px; display:flex; align-items:center; justify-content:space-between; gap:30px; }
+.admin-brand { color:#fff; font-size:23px; font-weight:600; text-decoration:none; white-space:nowrap; }
+.admin-brand span { color:#ffb300; }
+.admin-nav-links { display:flex; align-items:center; gap:5px; }
+.admin-nav-links a { padding:9px 12px; border-radius:7px; color:#fff; font-size:13px; font-weight:500; text-decoration:none; transition:.2s ease; }
+.admin-nav-links a:hover,.admin-nav-links a.active { background:rgba(255,255,255,.13); }
+.admin-nav-links .admin-logout { margin-left:8px; color:#1b5e20; background:#ffb300; font-weight:600; }
+.admin-nav-links .admin-logout:hover { background:#ffa000; }
+.admin-main { padding-top:50px; padding-bottom:80px; }
+.admin-title { display:flex; align-items:flex-end; justify-content:space-between; gap:30px; margin-bottom:35px; }
+.admin-eyebrow { margin:0 0 7px; color:#1b5e20; font-size:12px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; }
+.admin-title h1 { margin:0 0 8px; color:#2d3748; font-size:42px; font-weight:600; line-height:1.1; }
+.admin-title > div:first-child > p:last-child { margin:0; color:#69756e; font-size:14px; line-height:1.6; }
+.admin-actions { display:flex; align-items:center; gap:10px; }
+.admin-btn { display:inline-flex; align-items:center; justify-content:center; min-height:42px; padding:0 17px; border-radius:7px; font-size:13px; font-weight:600; text-decoration:none; transition:.2s ease; }
+.admin-btn-primary { background:#1b5e20; color:#fff; }
+.admin-btn-primary:hover { background:#154d19; color:#fff; }
+.admin-btn-outline { border:1px solid #1b5e20; color:#1b5e20; background:#fff; }
+.admin-btn-outline:hover { background:#e8f5e9; color:#1b5e20; }
+.admin-stats { display:grid; grid-template-columns:repeat(4,1fr); gap:16px; margin-bottom:35px; }
+.admin-stat-card { padding:24px; border:1px solid #e2e8e3; border-radius:14px; background:#fff; }
+.admin-stat-card span { display:block; margin-bottom:10px; color:#69756e; font-size:13px; }
+.admin-stat-card strong { color:#1b5e20; font-size:30px; font-weight:600; line-height:1; }
+.admin-panel { overflow:hidden; border:1px solid #e2e8e3; border-radius:16px; background:#fff; }
+.admin-panel-head { display:flex; align-items:center; justify-content:space-between; gap:20px; padding:24px 26px; border-bottom:1px solid #e7ece8; }
+.admin-panel-head .admin-eyebrow { margin-bottom:5px; }
+.admin-panel-head h2 { margin:0; color:#2d3748; font-size:24px; font-weight:600; }
+.admin-panel-head > a { color:#1b5e20; font-size:13px; font-weight:600; text-decoration:none; }
+.admin-panel-head > a:hover { color:#ffb300; }
+.admin-table-wrap { overflow-x:auto; }
+.admin-table { width:100%; min-width:800px; border-collapse:collapse; }
+.admin-table th { padding:14px 20px; background:#f8faf8; color:#68736d; font-size:11px; font-weight:600; letter-spacing:.04em; text-align:left; text-transform:uppercase; }
+.admin-table td { padding:16px 20px; border-top:1px solid #edf0ed; color:#4f5b54; font-size:13px; vertical-align:middle; }
+.admin-product-name { display:flex; align-items:center; gap:12px; min-width:200px; color:#2d3748; font-weight:500; }
+.admin-product-name img { width:44px; height:44px; border-radius:8px; object-fit:cover; background:#e8f5e9; }
+.admin-status { display:inline-flex; padding:5px 9px; border-radius:20px; font-size:11px; font-weight:600; }
+.admin-status-ok { background:#e8f5e9; color:#1b5e20; }
+.admin-status-off { background:#f3f3f3; color:#737373; }
+.admin-table-actions { display:flex; align-items:center; gap:12px; }
+.admin-table-actions a { color:#1b5e20; font-size:12px; font-weight:600; text-decoration:none; }
+.admin-table-actions a:hover { color:#ffb300; }
+.admin-table-actions .danger { color:#b33b3b; }
+.admin-table-actions .danger:hover { color:#8f2525; }
+
+@media (max-width:991px) {
+    .admin-nav-inner { padding-top:10px; padding-bottom:10px; flex-direction:column; align-items:flex-start; }
+    .admin-nav-links { width:100%; overflow-x:auto; }
+    .admin-main { padding-top:35px; }
+    .admin-title { align-items:flex-start; flex-direction:column; }
+    .admin-stats { grid-template-columns:repeat(2,1fr); }
+}
+@media (max-width:576px) {
+    .admin-nav-links a { padding:8px 10px; font-size:12px; }
+    .admin-title h1 { font-size:34px; }
+    .admin-actions { width:100%; }
+    .admin-btn { flex:1; }
+    .admin-stats { grid-template-columns:1fr 1fr; gap:10px; }
+    .admin-stat-card { padding:18px; }
+    .admin-stat-card strong { font-size:25px; }
+    .admin-panel-head { align-items:flex-start; flex-direction:column; }
+    .admin-bg { background:red !important; }
+}
+
+/* ================================================== ADMIN KATEGORI ================================================== */
+.admin-message { margin-bottom:20px; padding:12px 15px; border:1px solid #cfe2d1; border-radius:8px; background:#e8f5e9; color:#1b5e20; font-size:13px; }
+.admin-category-form { display:flex; align-items:flex-end; gap:12px; padding:24px 26px; border-bottom:1px solid #e7ece8; }
+.admin-category-form > div { flex:1; }
+.admin-category-form label { display:block; margin-bottom:7px; color:#2d3748; font-size:13px; font-weight:600; }
+.admin-category-form input { width:100%; height:42px; padding:0 13px; border:1px solid #d7ded8; border-radius:7px; outline:none; color:#2d3748; font-family:'Poppins',sans-serif; font-size:13px; }
+.admin-category-form input:focus { border-color:#1b5e20; box-shadow:0 0 0 3px rgba(27,94,32,.08); }
+.admin-danger-link { color:#b33b3b; font-size:12px; font-weight:600; text-decoration:none; }
+.admin-danger-link:hover { color:#8f2525; }
+.admin-muted { color:#89918c; font-size:12px; }
+
+@media (max-width:576px) {
+    .admin-category-form { align-items:stretch; flex-direction:column; }
+}
+
+/* ================================================== ADMIN PROMO ================================================== */
+.admin-message-error { border-color:#ead0d0; background:#fff6f6; color:#a33a3a; }
+.admin-promo-form { margin-bottom:30px; }
+.admin-promo-form form { padding:26px; }
+.admin-form-grid { display:grid; grid-template-columns:1fr 1fr; gap:20px; }
+.admin-form-group label { display:block; margin-bottom:7px; color:#2d3748; font-size:13px; font-weight:600; }
+.admin-form-group input,.admin-form-group select,.admin-form-group textarea { width:100%; padding:11px 13px; border:1px solid #d7ded8; border-radius:7px; outline:none; background:#fff; color:#2d3748; font-family:'Poppins',sans-serif; font-size:13px; }
+.admin-form-group input,.admin-form-group select { height:43px; }
+.admin-form-group textarea { resize:vertical; line-height:1.6; }
+.admin-form-group input:focus,.admin-form-group select:focus,.admin-form-group textarea:focus { border-color:#1b5e20; box-shadow:0 0 0 3px rgba(27,94,32,.08); }
+.admin-form-full { grid-column:1 / -1; }
+.admin-check { display:flex; align-items:center; gap:9px; margin-top:22px; color:#4f5b54; font-size:13px; cursor:pointer; }
+.admin-check input { width:16px; height:16px; accent-color:#1b5e20; }
+.admin-form-actions { display:flex; gap:10px; margin-top:24px; }
+.admin-table-description { display:block; max-width:280px; margin-top:5px; color:#89918c; font-size:11px; line-height:1.5; }
+.admin-empty { padding:35px 20px !important; color:#89918c !important; text-align:center; }
+
+@media (max-width:768px) {
+    .admin-form-grid { grid-template-columns:1fr; }
+    .admin-form-full { grid-column:auto; }
+}
+
+/* ================================================== ADMIN PRODUK ================================================== */
+.admin-product-form { margin-bottom:20px; }
+.admin-product-form form { padding:26px; }
+.admin-current-image { display:flex; align-items:center; gap:12px; margin-top:12px; color:#78827c; font-size:12px; }
+.admin-current-image img { width:70px; height:70px; border-radius:10px; object-fit:cover; border:1px solid #e2e8e3; background:#e8f5e9; }
+
+/* ================================================== ADMIN PRODUCTS ================================================== */
+.admin-product-count { padding:6px 11px; border-radius:20px; background:#e8f5e9; color:#1b5e20; font-size:12px; font-weight:600; }
+.admin-product-placeholder { width:44px; height:44px; border-radius:8px; background:#e8f5e9; }
+
+
+/* ================================================== ADMIN LOGIN ================================================== */
+.admin-bg { min-height:100vh; background:#fffdf7; color:#2d3748; font-family:'Poppins',sans-serif; }
+.admin-login-wrapper { min-height:100vh; display:flex; align-items:center; justify-content:center; padding:30px 20px; }
+.admin-login-box { width:100%; max-width:400px; padding:34px 36px; border:1px solid #dfe8e1; border-radius:16px; background:#fff; box-shadow:0 15px 40px rgba(27,94,32,.08); }
+.admin-logo { display:block; margin-bottom:24px; color:#2d3748; font-size:23px; font-weight:600; line-height:1.2; text-decoration:none; }
+.admin-logo span { color:#1b5e20; }
+.admin-logo:hover { color:#2d3748; }
+.admin-login-box h1 { margin:0 0 24px; color:#2d3748; font-size:30px; font-weight:600; line-height:1.2; }
+.admin-alert { margin-bottom:18px; padding:10px 13px; border:1px solid #ead0d0; border-radius:7px; background:#fff6f6; color:#a33a3a; font-size:12px; }
+.admin-login-box .admin-form-group { margin-bottom:16px; }
+.admin-login-box .admin-form-group label { display:block; margin-bottom:6px; color:#2d3748; font-size:12px; font-weight:600; }
+.admin-login-box .admin-form-group input { width:100%; height:42px; padding:0 12px; border:1px solid #d7ded8; border-radius:7px; outline:none; background:#fff; color:#2d3748; font-family:'Poppins',sans-serif; font-size:13px; transition:.2s ease; }
+.admin-login-box .admin-form-group input:focus { border-color:#1b5e20; box-shadow:0 0 0 3px rgba(27,94,32,.08); }
+.admin-login-button { width:100%; height:42px; margin-top:4px; border:0; border-radius:7px; background:#1b5e20; color:#fff; font-family:'Poppins',sans-serif; font-size:13px; font-weight:600; cursor:pointer; transition:.2s ease; }
+.admin-login-button:hover { background:#154d19; }
+.admin-back-link { display:block; margin-top:18px; color:#69756e; font-size:12px; text-align:center; text-decoration:none; }
+.admin-back-link:hover { color:#1b5e20; }
+
+@media (max-width:576px) {
+    .admin-login-wrapper { padding:20px 15px; }
+    .admin-login-box { padding:28px 24px; border-radius:14px; }
+    .admin-logo { font-size:21px; }
+    .admin-login-box h1 { font-size:27px; }
 }

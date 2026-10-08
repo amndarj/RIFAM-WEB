@@ -1,31 +1,17 @@
 <?php
 require_once "../config/database.php";
 require_once "../config/auth.php";
-
 requireAdmin();
 
-$id = (int)($_GET['id'] ?? 0);
-$add = isset($_GET['add']);
-
-$promo = null;
+$id = (int) ($_GET["id"] ?? 0);
+$add = isset($_GET["add"]);
 $message = "";
-
-
-/* =========================================
-   AMBIL DATA PROMO UNTUK EDIT
-   ========================================= */
+$promo = null;
 
 if ($id > 0) {
-
-    $stmt = $conn->prepare("
-        SELECT *
-        FROM promos
-        WHERE id = ?
-    ");
-
+    $stmt = $conn->prepare("SELECT * FROM promos WHERE id = ?");
     $stmt->bind_param("i", $id);
     $stmt->execute();
-
     $promo = $stmt->get_result()->fetch_assoc();
 
     if (!$promo) {
@@ -33,120 +19,53 @@ if ($id > 0) {
     }
 }
 
-
-/* =========================================
-   TAMBAH / EDIT PROMO
-   ========================================= */
-
 if ($_SERVER["REQUEST_METHOD"] === "POST") {
+    $product_id = (int) ($_POST["product_id"] ?? 0);
+    $judul = trim($_POST["judul"] ?? "");
+    $deskripsi = trim($_POST["deskripsi"] ?? "");
+    $diskon = trim($_POST["diskon"] ?? "");
+    $tanggal_mulai = $_POST["tanggal_mulai"] ?? "";
+    $tanggal_selesai = $_POST["tanggal_selesai"] ?? "";
+    $aktif = isset($_POST["aktif"]) ? 1 : 0;
+    $admin_id = (int) $_SESSION["admin_id"];
 
-    $judul = trim($_POST['judul'] ?? '');
-    $deskripsi = trim($_POST['deskripsi'] ?? '');
-    $diskon = trim($_POST['diskon'] ?? '');
-
-    $tanggal_mulai = $_POST['tanggal_mulai'] ?? '';
-    $tanggal_selesai = $_POST['tanggal_selesai'] ?? '';
-
-    $aktif = isset($_POST['aktif']) ? 1 : 0;
-
-
-    if ($judul === '') {
-
-        $message = "Judul promo wajib diisi.";
-
-    } else {
-
-        /* =========================================
-           EDIT PROMO
-           ========================================= */
-
-        if ($id > 0) {
-
-            $stmt = $conn->prepare("
-                UPDATE promos
-                SET
-                    judul = ?,
-                    deskripsi = ?,
-                    diskon = ?,
-                    tanggal_mulai = ?,
-                    tanggal_selesai = ?,
-                    aktif = ?
-                WHERE id = ?
-            ");
-
-            $stmt->bind_param(
-                "ssssssi",
-                $judul,
-                $deskripsi,
-                $diskon,
-                $tanggal_mulai,
-                $tanggal_selesai,
-                $aktif,
-                $id
-            );
-
-
-        /* =========================================
-           TAMBAH PROMO
-           ========================================= */
-
-        } else {
-
-            $stmt = $conn->prepare("
-                INSERT INTO promos
-                (
-                    judul,
-                    deskripsi,
-                    diskon,
-                    tanggal_mulai,
-                    tanggal_selesai,
-                    aktif
-                )
-                VALUES (?, ?, ?, ?, ?, ?)
-            ");
-
-            $stmt->bind_param(
-                "sssssi",
-                $judul,
-                $deskripsi,
-                $diskon,
-                $tanggal_mulai,
-                $tanggal_selesai,
-                $aktif
-            );
-        }
-
-
-        /* =========================================
-           EKSEKUSI
-           ========================================= */
+    if ($product_id <= 0 || $judul === "") {
+        $message = "Produk dan judul promo wajib diisi.";
+    } elseif ($id > 0) {
+        $stmt = $conn->prepare("
+            UPDATE promos
+            SET product_id = ?, judul = ?, deskripsi = ?, diskon = ?, tanggal_mulai = ?, tanggal_selesai = ?, aktif = ?
+            WHERE id = ?
+        ");
+        $stmt->bind_param("isssssii", $product_id, $judul, $deskripsi, $diskon, $tanggal_mulai, $tanggal_selesai, $aktif, $id);
 
         if ($stmt->execute()) {
-
             header("Location: promos.php");
             exit;
-
-        } else {
-
-            $message = "Promo gagal disimpan: " . $stmt->error;
         }
+
+        $message = "Promo gagal diperbarui: " . $stmt->error;
+    } else {
+        $stmt = $conn->prepare("
+            INSERT INTO promos
+            (admin_id, product_id, judul, deskripsi, diskon, tanggal_mulai, tanggal_selesai, aktif)
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+        ");
+        $stmt->bind_param("iisssssi", $admin_id, $product_id, $judul, $deskripsi, $diskon, $tanggal_mulai, $tanggal_selesai, $aktif);
+
+        if ($stmt->execute()) {
+            header("Location: promos.php");
+            exit;
+        }
+
+        $message = "Promo gagal ditambahkan: " . $stmt->error;
     }
 }
 
+if (isset($_GET["delete"])) {
+    $delete_id = (int) $_GET["delete"];
 
-/* =========================================
-   HAPUS PROMO
-   ========================================= */
-
-if (isset($_GET['delete'])) {
-
-    $delete_id = (int)$_GET['delete'];
-
-    $stmt = $conn->prepare("
-        DELETE FROM promos
-        WHERE id = ?
-    ");
-
+    $stmt = $conn->prepare("DELETE FROM promos WHERE id = ?");
     $stmt->bind_param("i", $delete_id);
     $stmt->execute();
 
@@ -154,438 +73,218 @@ if (isset($_GET['delete'])) {
     exit;
 }
 
-
-/* =========================================
-   AMBIL SEMUA PROMO
-   ========================================= */
-
-$promos = $conn->query("
-    SELECT *
-    FROM promos
-    ORDER BY id DESC
+$products = $conn->query("
+    SELECT id, nama
+    FROM products
+    ORDER BY nama
 ");
 
+$promos = $conn->query("
+    SELECT pr.*, p.nama AS produk
+    FROM promos pr
+    JOIN products p ON pr.product_id = p.id
+    ORDER BY pr.id DESC
+");
 ?>
-
-
 <!DOCTYPE html>
 <html lang="id">
-
 <head>
-
     <meta charset="UTF-8">
-
-    <meta
-        name="viewport"
-        content="width=device-width, initial-scale=1.0"
-    >
-
-    <title>Kelola Promo - Roti Rasa</title>
-
-    <link
-        rel="stylesheet"
-        href="../assets/style.css"
-    >
-
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Promo | Rifam Sweets</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../bootstrap/css/bootstrap.css">
+    <link rel="stylesheet" href="../assets/style.css?v=4">
 </head>
-
-
 <body class="admin-bg">
 
-
 <header class="admin-nav">
+    <div class="container admin-nav-inner">
+        <a class="admin-brand" href="../index.php"><span>Rifam</span> Sweets</a>
 
-    <div class="container">
-
-        <a
-            class="logo"
-            href="../index.php"
-        >
-            <span>Roti</span> Rasa
-        </a>
-
-        <a href="dashboard.php">
-            ← Dashboard
-        </a>
-
+        <nav class="admin-nav-links">
+            <a href="dashboard.php">Dashboard</a>
+            <a href="categories.php">Kategori</a>
+            <a href="products.php">Produk</a>
+            <a class="active" href="promos.php">Promo</a>
+            <a href="logout.php" class="admin-logout">Logout</a>
+        </nav>
     </div>
-
 </header>
 
+<main class="container admin-main">
 
-<main class="container form-page wide-form">
-
-    <div class="admin-panel">
-
-
-        <!-- =====================================
-             HEADER
-             ===================================== -->
-
-        <div class="panel-head">
-
-            <div>
-
-                <p class="eyebrow">
-                    Promosi
-                </p>
-
-                <h1>
-                    Kelola Promo
-                </h1>
-
-            </div>
-
-
-            <a
-                class="btn btn-dark"
-                href="promos.php?add=1"
-            >
-                + Tambah Promo
-            </a>
-
+    <div class="admin-title">
+        <div>
+            <p class="admin-eyebrow">Promosi</p>
+            <h1>Kelola Promo</h1>
+            <p>Buat dan kelola promo produk Rifam Sweets.</p>
         </div>
 
+        <div class="admin-actions">
+            <a class="admin-btn admin-btn-primary" href="promos.php?add=1">Tambah Promo</a>
+        </div>
+    </div>
 
-        <!-- =====================================
-             PESAN
-             ===================================== -->
+    <?php if ($message): ?>
+        <div class="admin-message admin-message-error"><?= htmlspecialchars($message) ?></div>
+    <?php endif; ?>
 
-        <?php if ($message): ?>
+    <?php if ($id > 0 || $add): ?>
 
-            <div class="success">
-                <?= htmlspecialchars($message) ?>
+        <section class="admin-panel admin-promo-form">
+
+            <div class="admin-panel-head">
+                <div>
+                    <p class="admin-eyebrow">Data Promo</p>
+                    <h2><?= $id > 0 ? "Edit Promo" : "Tambah Promo" ?></h2>
+                </div>
             </div>
 
-        <?php endif; ?>
+            <form method="post">
 
+                <div class="admin-form-grid">
 
-        <!-- =====================================
-             FORM TAMBAH / EDIT
-             ===================================== -->
+                    <div class="admin-form-group">
+                        <label for="product_id">Produk</label>
+                        <select id="product_id" name="product_id" required>
+                            <option value="">Pilih produk</option>
 
-        <?php if ($id > 0 || $add): ?>
-
-            <div class="promo-form">
-
-                <h2>
-                    <?= $id > 0 ? "Edit Promo" : "Tambah Promo" ?>
-                </h2>
-
-
-                <form method="post">
-
-
-                    <!-- JUDUL PROMO -->
-
-                    <div class="promo-form-group">
-
-                        <label for="judul">
-                            Judul Promo
-                        </label>
-
-                        <input
-                            type="text"
-                            id="judul"
-                            name="judul"
-                            placeholder="Contoh: Promo Weekend"
-                            value="<?= htmlspecialchars($promo['judul'] ?? '') ?>"
-                            required
-                        >
-
+                            <?php while ($product = $products->fetch_assoc()): ?>
+                                <option value="<?= $product["id"] ?>" <?= ((int) ($promo["product_id"] ?? 0) === (int) $product["id"]) ? "selected" : "" ?>>
+                                    <?= htmlspecialchars($product["nama"]) ?>
+                                </option>
+                            <?php endwhile; ?>
+                        </select>
                     </div>
 
-
-                    <!-- DESKRIPSI -->
-
-                    <div class="promo-form-group">
-
-                        <label for="deskripsi">
-                            Deskripsi Promo
-                        </label>
-
-                        <textarea
-                            id="deskripsi"
-                            name="deskripsi"
-                            rows="4"
-                            placeholder="Contoh: Dapatkan diskon spesial setiap akhir pekan."
-                        ><?= htmlspecialchars($promo['deskripsi'] ?? '') ?></textarea>
-
+                    <div class="admin-form-group">
+                        <label for="judul">Judul Promo</label>
+                        <input id="judul" type="text" name="judul" value="<?= htmlspecialchars($promo["judul"] ?? "") ?>" placeholder="Contoh: Promo Pembukaan" required>
                     </div>
 
-
-                    <!-- DISKON -->
-
-                    <div class="promo-form-group">
-
-                        <label for="diskon">
-                            Diskon / Penawaran
-                        </label>
-
-                        <input
-                            type="text"
-                            id="diskon"
-                            name="diskon"
-                            placeholder="Contoh: 20% OFF"
-                            value="<?= htmlspecialchars($promo['diskon'] ?? '') ?>"
-                        >
-
+                    <div class="admin-form-group admin-form-full">
+                        <label for="deskripsi">Deskripsi</label>
+                        <textarea id="deskripsi" name="deskripsi" rows="4" placeholder="Deskripsi promo"><?= htmlspecialchars($promo["deskripsi"] ?? "") ?></textarea>
                     </div>
 
-
-                    <!-- TANGGAL -->
-
-                    <div class="promo-date-grid">
-
-                        <div class="promo-form-group">
-
-                            <label for="tanggal_mulai">
-                                Tanggal Mulai
-                            </label>
-
-                            <input
-                                type="date"
-                                id="tanggal_mulai"
-                                name="tanggal_mulai"
-                                value="<?= htmlspecialchars($promo['tanggal_mulai'] ?? '') ?>"
-                            >
-
-                        </div>
-
-
-                        <div class="promo-form-group">
-
-                            <label for="tanggal_selesai">
-                                Tanggal Selesai
-                            </label>
-
-                            <input
-                                type="date"
-                                id="tanggal_selesai"
-                                name="tanggal_selesai"
-                                value="<?= htmlspecialchars($promo['tanggal_selesai'] ?? '') ?>"
-                            >
-
-                        </div>
-
+                    <div class="admin-form-group">
+                        <label for="diskon">Diskon / Penawaran</label>
+                        <input id="diskon" type="text" name="diskon" value="<?= htmlspecialchars($promo["diskon"] ?? "") ?>" placeholder="Contoh: Diskon 20%">
                     </div>
 
-
-                    <!-- STATUS -->
-
-                    <div class="promo-form-group">
-
-                        <label class="promo-check">
-
-                            <input
-                                type="checkbox"
-                                name="aktif"
-                                value="1"
-                                <?= (
-                                    !isset($promo['aktif'])
-                                    || $promo['aktif']
-                                ) ? 'checked' : '' ?>
-                            >
-
-                            <span>
-                                Tampilkan promo di website
-                            </span>
-
-                        </label>
-
+                    <div class="admin-form-group">
+                        <label for="tanggal_mulai">Tanggal Mulai</label>
+                        <input id="tanggal_mulai" type="date" name="tanggal_mulai" value="<?= htmlspecialchars($promo["tanggal_mulai"] ?? "") ?>">
                     </div>
 
-
-                    <!-- BUTTON -->
-
-                    <div class="promo-actions">
-
-                        <button
-                            type="submit"
-                            class="btn btn-dark"
-                        >
-                            <?= $id > 0 ? "Simpan Perubahan" : "Simpan Promo" ?>
-                        </button>
-
-
-                        <a
-                            href="promos.php"
-                            class="btn btn-light"
-                        >
-                            Batal
-                        </a>
-
+                    <div class="admin-form-group">
+                        <label for="tanggal_selesai">Tanggal Selesai</label>
+                        <input id="tanggal_selesai" type="date" name="tanggal_selesai" value="<?= htmlspecialchars($promo["tanggal_selesai"] ?? "") ?>">
                     </div>
 
+                </div>
 
-                </form>
+                <label class="admin-check">
+                    <input type="checkbox" name="aktif" value="1" <?= (!isset($promo["aktif"]) || $promo["aktif"]) ? "checked" : "" ?>>
+                    <span>Aktifkan promo di website</span>
+                </label>
 
+                <div class="admin-form-actions">
+                    <button type="submit" class="admin-btn admin-btn-primary">
+                        <?= $id > 0 ? "Simpan Perubahan" : "Simpan Promo" ?>
+                    </button>
+
+                    <a href="promos.php" class="admin-btn admin-btn-outline">Batal</a>
+                </div>
+
+            </form>
+
+        </section>
+
+    <?php endif; ?>
+
+    <section class="admin-panel">
+
+        <div class="admin-panel-head">
+            <div>
+                <p class="admin-eyebrow">Data Promo</p>
+                <h2>Daftar Promo</h2>
             </div>
+        </div>
 
-        <?php endif; ?>
-
-
-        <!-- =====================================
-             DAFTAR PROMO
-             ===================================== -->
-
-        <div class="table-wrap">
-
-            <table>
-
+        <div class="admin-table-wrap">
+            <table class="admin-table">
                 <thead>
-
                     <tr>
-
-                        <th>Judul</th>
-
+                        <th>Promo</th>
+                        <th>Produk</th>
                         <th>Diskon</th>
-
                         <th>Periode</th>
-
                         <th>Status</th>
-
                         <th>Aksi</th>
-
                     </tr>
-
                 </thead>
 
-
                 <tbody>
-
                     <?php if ($promos->num_rows > 0): ?>
 
                         <?php while ($p = $promos->fetch_assoc()): ?>
 
                             <tr>
-
-                                <!-- JUDUL -->
-
                                 <td>
+                                    <strong><?= htmlspecialchars($p["judul"]) ?></strong>
 
-                                    <strong>
-                                        <?= htmlspecialchars($p['judul']) ?>
-                                    </strong>
-
-
-                                    <?php if (!empty($p['deskripsi'])): ?>
-
-                                        <br>
-
-                                        <small>
-                                            <?= htmlspecialchars($p['deskripsi']) ?>
-                                        </small>
-
+                                    <?php if (!empty($p["deskripsi"])): ?>
+                                        <small class="admin-table-description"><?= htmlspecialchars($p["deskripsi"]) ?></small>
                                     <?php endif; ?>
-
                                 </td>
 
+                                <td><?= htmlspecialchars($p["produk"]) ?></td>
 
-                                <!-- DISKON -->
-
-                                <td>
-                                    <?= htmlspecialchars(
-                                        $p['diskon'] ?: '-'
-                                    ) ?>
-                                </td>
-
-
-                                <!-- PERIODE -->
+                                <td><?= htmlspecialchars($p["diskon"] ?: "-") ?></td>
 
                                 <td>
-
-                                    <?= htmlspecialchars(
-                                        $p['tanggal_mulai'] ?: '-'
-                                    ) ?>
-
+                                    <?= htmlspecialchars($p["tanggal_mulai"] ?: "-") ?>
                                     s/d
-
-                                    <?= htmlspecialchars(
-                                        $p['tanggal_selesai'] ?: '-'
-                                    ) ?>
-
+                                    <?= htmlspecialchars($p["tanggal_selesai"] ?: "-") ?>
                                 </td>
 
-
-                                <!-- STATUS -->
-
                                 <td>
-
-                                    <?php if ($p['aktif']): ?>
-
-                                        <span class="status active">
-                                            Aktif
-                                        </span>
-
+                                    <?php if ((int) $p["aktif"] === 1): ?>
+                                        <span class="admin-status admin-status-ok">Aktif</span>
                                     <?php else: ?>
-
-                                        <span class="status">
-                                            Tidak Aktif
-                                        </span>
-
+                                        <span class="admin-status admin-status-off">Tidak Aktif</span>
                                     <?php endif; ?>
-
                                 </td>
-
-
-                                <!-- AKSI -->
 
                                 <td>
-
-                                    <div class="admin-actions">
-
-                                        <a
-                                            href="promos.php?id=<?= $p['id'] ?>"
-                                            class="action-link"
-                                        >
-                                            Edit
-                                        </a>
-
-
-                                        <a
-                                            href="promos.php?delete=<?= $p['id'] ?>"
-                                            class="action-link danger"
-                                            onclick="return confirm('Yakin ingin menghapus promo ini?')"
-                                        >
-                                            Hapus
-                                        </a>
-
+                                    <div class="admin-table-actions">
+                                        <a href="promos.php?id=<?= $p["id"] ?>">Edit</a>
+                                        <a class="danger" href="promos.php?delete=<?= $p["id"] ?>" onclick="return confirm('Hapus promo ini?')">Hapus</a>
                                     </div>
-
                                 </td>
-
                             </tr>
 
                         <?php endwhile; ?>
 
-
                     <?php else: ?>
 
                         <tr>
-
-                            <td
-                                colspan="5"
-                                style="text-align:center;"
-                            >
-                                Belum ada promo.
-                            </td>
-
+                            <td colspan="6" class="admin-empty">Belum ada promo.</td>
                         </tr>
 
                     <?php endif; ?>
-
                 </tbody>
-
             </table>
-
         </div>
 
-
-    </div>
+    </section>
 
 </main>
 
-
+<script src="../bootstrap/js/bootstrap.bundle.js"></script>
 </body>
 </html>

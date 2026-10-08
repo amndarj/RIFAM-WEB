@@ -20,3 +20,12 @@ Login melalui `admin/login.php`.
 Akun demo bawaan:
 - username: admin
 - password: admin123
+
+
+
+assets/style.css 
+index.php. (ini dashboard)
+katalog.php
+promo.php
+tentang.php
+hubungi.php
