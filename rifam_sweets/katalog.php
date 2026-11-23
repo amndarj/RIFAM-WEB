@@ -3,13 +3,13 @@ require "config/database.php";
 
 $kategoriDipilih = isset($_GET['kategori']) ? intval($_GET['kategori']) : 0;
 
-$queryKategori = mysqli_query($con, "
+$queryKategori = mysqli_query($conn, "
     SELECT * FROM categories
     ORDER BY nama ASC
 ");
 
 if ($kategoriDipilih > 0) {
-    $queryProduk = mysqli_query($con, "
+    $queryProduk = mysqli_query($conn, "
         SELECT products.*, categories.nama AS kategori
         FROM products
         INNER JOIN categories ON products.category_id = categories.id
@@ -17,7 +17,7 @@ if ($kategoriDipilih > 0) {
         ORDER BY products.id DESC
     ");
 } else {
-    $queryProduk = mysqli_query($con, "
+    $queryProduk = mysqli_query($conn, "
         SELECT products.*, categories.nama AS kategori
         FROM products
         INNER JOIN categories ON products.category_id = categories.id

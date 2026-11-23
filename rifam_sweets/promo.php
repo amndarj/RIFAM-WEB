@@ -1,7 +1,7 @@
 <?php
 require "config/database.php";
 
-$queryPromo = mysqli_query($con, "
+$queryPromo = mysqli_query($conn, "
     SELECT promos.*, products.nama AS produk, products.gambar, products.harga
     FROM promos
     INNER JOIN products ON promos.product_id = products.id
