@@ -82,7 +82,7 @@ if ($kategoriDipilih > 0) {
 
             <?php while ($kategori = mysqli_fetch_assoc($queryKategori)): ?>
                 <a href="katalog.php?kategori=<?php echo $kategori['id']; ?>" class="category-filter <?php echo ($kategoriDipilih == $kategori['id']) ? 'active' : ''; ?>">
-                    <?php echo htmlspecialchars($kategori['nama']); ?>
+                    <?php echo htmlspecialchars($kategori['nama'] ?? ''); ?>
                 </a>
             <?php endwhile; ?>
         </div>
@@ -101,16 +101,16 @@ if ($kategoriDipilih > 0) {
                         <div class="catalog-card">
                             <div class="catalog-image-wrapper">
                                 <?php if (!empty($produk['gambar']) && file_exists("image/" . $produk['gambar'])): ?>
-                                    <img src="image/<?php echo htmlspecialchars($produk['gambar']); ?>" alt="<?php echo htmlspecialchars($produk['nama']); ?>" class="catalog-image">
+                                    <img src="image/<?php echo htmlspecialchars($produk['gambar'] ?? ''); ?>" alt="<?php echo htmlspecialchars($produk['nama'] ?? ''); ?>" class="catalog-image">
                                 <?php else: ?>
                                     <div class="catalog-no-image">Tidak ada gambar</div>
                                 <?php endif; ?>
                             </div>
 
                             <div class="catalog-card-body">
-                                <div class="catalog-category"><?php echo htmlspecialchars($produk['kategori']); ?></div>
-                                <h2 class="catalog-product-name"><?php echo htmlspecialchars($produk['nama']); ?></h2>
-                                <p class="catalog-product-description"><?php echo htmlspecialchars($produk['deskripsi']); ?></p>
+                                <div class="catalog-category"><?php echo htmlspecialchars($produk['kategori'] ?? ''); ?></div>
+                                <h2 class="catalog-product-name"><?php echo htmlspecialchars($produk['nama'] ?? ''); ?></h2>
+                                <p class="catalog-product-description"><?php echo htmlspecialchars($produk['deskripsi'] ?? ''); ?></p>
 
                                 <div class="catalog-card-bottom">
                                     <div class="catalog-price">Rp <?php echo number_format($produk['harga'], 0, ',', '.'); ?></div>
@@ -131,18 +131,18 @@ if ($kategoriDipilih > 0) {
                                 </div>
 
                                 <div class="modal-body">
-                                    <div class="detail-category"><?php echo htmlspecialchars($produk['kategori']); ?></div>
-                                    <h2 class="detail-product-name"><?php echo htmlspecialchars($produk['nama']); ?></h2>
+                                    <div class="detail-category"><?php echo htmlspecialchars($produk['kategori'] ?? ''); ?></div>
+                                    <h2 class="detail-product-name"><?php echo htmlspecialchars($produk['nama'] ?? ''); ?></h2>
                                     <div class="detail-product-price">Rp <?php echo number_format($produk['harga'], 0, ',', '.'); ?></div>
 
                                     <p class="detail-product-description">
-                                        <?php echo nl2br(htmlspecialchars($produk['deskripsi'])); ?>
+                                        <?php echo nl2br(htmlspecialchars($produk['deskripsi'] ?? '')); ?>
                                     </p>
 
                                     <div class="detail-information">
                                         <div class="detail-information-row">
                                             <strong>Kategori</strong>
-                                            <span><?php echo htmlspecialchars($produk['kategori']); ?></span>
+                                            <span><?php echo htmlspecialchars($produk['kategori'] ?? ''); ?></span>
                                         </div>
 
                                         <div class="detail-information-row">
@@ -155,7 +155,7 @@ if ($kategoriDipilih > 0) {
                                         <div class="detail-information-row">
                                             <strong>Alergen</strong>
                                             <span>
-                                                <?php echo !empty($produk['alergen']) ? htmlspecialchars($produk['alergen']) : 'Tidak ada informasi alergen'; ?>
+                                                <?php echo !empty($produk['alergen']) ? htmlspecialchars($produk['alergen'] ?? '') : 'Tidak ada informasi alergen'; ?>
                                             </span>
                                         </div>
                                     </div>
