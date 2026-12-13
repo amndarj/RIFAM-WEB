@@ -3,7 +3,7 @@ $conn = mysqli_connect(
     "localhost",
     "root",
     "",
-    "toko_roti"
+    "rifam_sweets"
 );
 
 if (!$conn) {
