@@ -114,7 +114,7 @@ $queryPromo = mysqli_query($conn, "
                         <div class="product-card">
 
                             <?php if (!empty($produk['gambar']) && file_exists("image/" . $produk['gambar'])): ?>
-                                <img src="image/<?php echo htmlspecialchars($produk['gambar']); ?>" alt="<?php echo htmlspecialchars($produk['nama']); ?>" class="product-image">
+                                <img src="image/<?php echo htmlspecialchars($produk['gambar'] ?? ''); ?>" alt="<?php echo htmlspecialchars($produk['nama'] ?? ''); ?>" class="product-image">
                             <?php else: ?>
                                 <div class="product-image bg-light d-flex align-items-center justify-content-center">
                                     Tidak ada gambar
@@ -123,15 +123,15 @@ $queryPromo = mysqli_query($conn, "
 
                             <div class="product-content">
                                 <div class="product-category">
-                                    <?php echo htmlspecialchars($produk['kategori']); ?>
+                                    <?php echo htmlspecialchars($produk['kategori'] ?? ''); ?>
                                 </div>
 
                                 <div class="product-name">
-                                    <?php echo htmlspecialchars($produk['nama']); ?>
+                                    <?php echo htmlspecialchars($produk['nama'] ?? ''); ?>
                                 </div>
 
                                 <div class="product-description">
-                                    <?php echo htmlspecialchars($produk['deskripsi']); ?>
+                                    <?php echo htmlspecialchars($produk['deskripsi'] ?? ''); ?>
                                 </div>
 
                                 <div class="product-price">
@@ -174,7 +174,7 @@ $queryPromo = mysqli_query($conn, "
                     <div class="promo-card">
 
                         <?php if (!empty($promo['gambar']) && file_exists("image/" . $promo['gambar'])): ?>
-                            <img src="image/<?php echo htmlspecialchars($promo['gambar']); ?>" alt="<?php echo htmlspecialchars($promo['produk']); ?>" class="promo-image">
+                            <img src="image/<?php echo htmlspecialchars($promo['gambar'] ?? ''); ?>" alt="<?php echo htmlspecialchars($promo['produk'] ?? ''); ?>" class="promo-image">
                         <?php else: ?>
                             <div class="promo-image bg-light d-flex align-items-center justify-content-center">
                                 Tidak ada gambar
@@ -183,19 +183,19 @@ $queryPromo = mysqli_query($conn, "
 
                         <div class="promo-content">
                             <span class="promo-badge">
-                                <?php echo htmlspecialchars($promo['diskon']); ?>
+                                <?php echo htmlspecialchars($promo['diskon'] ?? ''); ?>
                             </span>
 
                             <div class="promo-title">
-                                <?php echo htmlspecialchars($promo['judul']); ?>
+                                <?php echo htmlspecialchars($promo['judul'] ?? ''); ?>
                             </div>
 
                             <div class="promo-product">
-                                <?php echo htmlspecialchars($promo['produk']); ?>
+                                <?php echo htmlspecialchars($promo['produk'] ?? ''); ?>
                             </div>
 
                             <p class="promo-description">
-                                <?php echo htmlspecialchars($promo['deskripsi']); ?>
+                                <?php echo htmlspecialchars($promo['deskripsi'] ?? ''); ?>
                             </p>
                         </div>
 

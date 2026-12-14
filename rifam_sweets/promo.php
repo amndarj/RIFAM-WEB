@@ -73,7 +73,7 @@ $queryPromo = mysqli_query($conn, "
                         <div class="promo-page-card">
                             <div class="promo-page-image-wrapper">
                                 <?php if (!empty($promo['gambar']) && file_exists("image/" . $promo['gambar'])): ?>
-                                    <img src="image/<?php echo htmlspecialchars($promo['gambar']); ?>" alt="<?php echo htmlspecialchars($promo['produk']); ?>" class="promo-image">
+                                    <img src="image/<?php echo htmlspecialchars($promo['gambar'] ?? ''); ?>" alt="<?php echo htmlspecialchars($promo['produk'] ?? ''); ?>" class="promo-image">
                                 <?php else: ?>
                                     <div class="promo-page-no-image">Tidak ada gambar</div>
                                 <?php endif; ?>
@@ -81,15 +81,15 @@ $queryPromo = mysqli_query($conn, "
 
                             <div class="promo-page-card-body">
                                 <?php if (!empty($promo['diskon'])): ?>
-                                    <div class="promo-page-badge"><?php echo htmlspecialchars($promo['diskon']); ?></div>
+                                    <div class="promo-page-badge"><?php echo htmlspecialchars($promo['diskon'] ?? ''); ?></div>
                                 <?php endif; ?>
 
-                                <h2 class="promo-page-title"><?php echo htmlspecialchars($promo['judul']); ?></h2>
+                                <h2 class="promo-page-title"><?php echo htmlspecialchars($promo['judul'] ?? ''); ?></h2>
 
-                                <div class="promo-page-product"><?php echo htmlspecialchars($promo['produk']); ?></div>
+                                <div class="promo-page-product"><?php echo htmlspecialchars($promo['produk'] ?? ''); ?></div>
 
                                 <p class="promo-description">
-                                    <?php echo nl2br(htmlspecialchars($promo['deskripsi'])); ?>
+                                    <?php echo nl2br(htmlspecialchars($promo['deskripsi'] ?? '')); ?>
                                 </p>
 
                                 <div class="promo-period">
