@@ -39,7 +39,7 @@ CREATE TABLE `admins` (
 --
 
 INSERT INTO `admins` (`id`, `username`, `password`, `nama`) VALUES
-(1, 'admin', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC9bFh6j9M8m4xQq9u5G', 'Administrator');
+(1, 'admin', '$2y$10$Y4PqSKCBrdtc/a0Sq6IRrOrShLX/6t1It3wkv18dDEHrTXFSMlPl6', 'Administrator');
 
 -- --------------------------------------------------------
 
