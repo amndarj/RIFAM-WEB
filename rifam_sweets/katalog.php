@@ -94,7 +94,7 @@ if ($kategoriDipilih > 0) {
         <div class="row g-4" id="productContainer">
             <?php if (mysqli_num_rows($queryProduk) > 0): ?>
                 <?php while ($produk = mysqli_fetch_assoc($queryProduk)): ?>
-                    <div class="col-12 col-md-6 col-lg-4 col-xl-3 product-item"
+                    <div class="col-6 col-md-6 col-lg-4 col-xl-3 product-item"
                          data-product-name="<?php echo htmlspecialchars(strtolower($produk['nama'])); ?>"
                          data-product-category="<?php echo htmlspecialchars(strtolower($produk['kategori'])); ?>">
 

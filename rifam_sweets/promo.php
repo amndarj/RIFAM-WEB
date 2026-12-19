@@ -64,7 +64,7 @@ $queryPromo = mysqli_query($conn, "
     </div>
 </section>
 
-<section class="promo-section">
+<section class="promo-page-section">
     <div class="container">
         <?php if (mysqli_num_rows($queryPromo) > 0): ?>
             <div class="row g-4">
