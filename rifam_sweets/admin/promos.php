@@ -235,7 +235,7 @@ $promos = $conn->query("
 
                             <tr>
                                 <td>
-                                    <strong><?= htmlspecialchars($p["judul"]) ?></strong>
+                                    <strong><?= htmlspecialchars($p["judul"] ?? "") ?></strong>
 
                                     <?php if (!empty($p["deskripsi"])): ?>
                                         <small class="admin-table-description"><?= htmlspecialchars($p["deskripsi"]) ?></small>
@@ -247,11 +247,19 @@ $promos = $conn->query("
                                 <td><?= htmlspecialchars($p["diskon"] ?: "-") ?></td>
 
                                 <td>
-                                    <?= htmlspecialchars($p["tanggal_mulai"] ?: "-") ?>
-                                    s/d
-                                    <?= htmlspecialchars($p["tanggal_selesai"] ?: "-") ?>
+                                    <?php if (!empty($p["tanggal_mulai"]) && !empty($p["tanggal_selesai"])): ?>
+                                        <?= htmlspecialchars($p["tanggal_mulai"]) ?>
+                                        s/d
+                                        <?= htmlspecialchars($p["tanggal_selesai"]) ?>
+                                    <?php elseif (!empty($p["tanggal_mulai"])): ?>
+                                        Mulai <?= htmlspecialchars($p["tanggal_mulai"]) ?>
+                                    <?php elseif (!empty($p["tanggal_selesai"])): ?>
+                                        Sampai <?= htmlspecialchars($p["tanggal_selesai"]) ?>
+                                    <?php else: ?>
+                                        <?= htmlspecialchars($p["tanggal"] ?? "-") ?>
+                                    <?php endif; ?>
                                 </td>
-
+                                
                                 <td>
                                     <?php if ((int) $p["aktif"] === 1): ?>
                                         <span class="admin-status admin-status-ok">Aktif</span>

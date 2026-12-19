@@ -140,9 +140,9 @@ CREATE TABLE `promos` (
 --
 
 INSERT INTO `promos` (`id`, `product_id`, `harga_promo`, `jumlah`, `tanggal`, `status`, `admin_id`, `judul`, `deskripsi`, `diskon`, `tanggal_mulai`, `tanggal_selesai`, `aktif`, `created_at`) VALUES
-(1, 1, 8000.00, 8, '2026-10-04', 'Aktif', 1, NULL, NULL, NULL, NULL, NULL, 1, '2026-12-13 18:45:58'),
-(2, 9, 8000.00, 8, '2026-10-04', 'Aktif', 1, NULL, NULL, NULL, NULL, NULL, 1, '2026-12-13 18:45:58'),
-(3, 17, 8000.00, 8, '2026-10-04', 'Aktif', 1, NULL, NULL, NULL, NULL, NULL, 1, '2026-12-13 18:45:58');
+(1, 1, 28000.00, 8, '2026-12-19', 'Aktif', 1,'Promo Spesial Hari Ibu', 'Rayakan Hari Ibu dengan Nastar istimewa dari Rifam Sweets. Nikmati harga spesial untuk setiap momen bersama keluarga.', 'Hemat 20%', '2026-12-19', '2026-12-22', 1, '2026-12-19 12:00:00'),
+(2, 9, 15000.00, 8, '2026-12-19', 'Aktif', 1, 'Christmas Treat', 'Sambut hangatnya Natal dengan Pain au Chocolat yang renyah dan berisi cokelat lezat. Jadikan momen Natal semakin manis!', 'Hemat 17%', '2026-12-19', '2026-12-25', 1, '2026-12-19 12:00:00'),
+(3, 17, 10000.00, 8, '2026-12-19', 'Aktif', 1, 'Year-End Sweet Deals', 'Tutup tahun dengan Roti Cokelat favorit! Nikmati penawaran spesial untuk menemani waktu santai menjelang tahun baru.', 'Hemat 17%', '2026-12-19', '2026-12-31', 1, '2026-12-19 12:00:00');
 
 --
 -- Indeks untuk tabel yang dibuang
