@@ -394,7 +394,6 @@ footer p { font-size: 15px; font-weight: 400; }
     .admin-stat-card { padding:18px; }
     .admin-stat-card strong { font-size:25px; }
     .admin-panel-head { align-items:flex-start; flex-direction:column; }
-    .admin-bg { background:red !important; }
 }
 
 /* ================================================== ADMIN KATEGORI ================================================== */
