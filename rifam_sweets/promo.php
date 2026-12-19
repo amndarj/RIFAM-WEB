@@ -87,27 +87,32 @@ $queryPromo = mysqli_query($conn, "
                                 <h2 class="promo-page-title"><?php echo htmlspecialchars($promo['judul'] ?? ''); ?></h2>
 
                                 <div class="promo-page-product"><?php echo htmlspecialchars($promo['produk'] ?? ''); ?></div>
-
-                                <p class="promo-description">
+                              
+                                <p class="promo-page-description">
                                     <?php echo nl2br(htmlspecialchars($promo['deskripsi'] ?? '')); ?>
                                 </p>
 
-                                <div class="promo-period">
-                                    <strong>Periode Promo</strong><br>
-                                    <?php
-                                    if (!empty($promo['tanggal_mulai']) && !empty($promo['tanggal_selesai'])) {
-                                        echo date('d M Y', strtotime($promo['tanggal_mulai'])) . " - " . date('d M Y', strtotime($promo['tanggal_selesai']));
-                                    } elseif (!empty($promo['tanggal_mulai'])) {
-                                        echo "Mulai " . date('d M Y', strtotime($promo['tanggal_mulai']));
-                                    } else {
-                                        echo "Tidak ditentukan";
-                                    }
-                                    ?>
+                                <div class="promo-page-footer">
+                                    <div class="promo-cta">
+                                        <a href="hubungi.php" class="btn-promo">Hubungi Kami →</a>
+                                    </div>
+
+                                    <div class="promo-period">
+                                        <strong>Periode Promo</strong><br>
+                                        <?php
+                                        if (!empty($promo['tanggal_mulai']) && !empty($promo['tanggal_selesai'])) {
+                                            echo date('d M Y', strtotime($promo['tanggal_mulai'])) . " - " . date('d M Y', strtotime($promo['tanggal_selesai']));
+                                        } elseif (!empty($promo['tanggal_mulai'])) {
+                                            echo "Mulai " . date('d M Y', strtotime($promo['tanggal_mulai']));
+                                        } elseif (!empty($promo['tanggal_selesai'])) {
+                                            echo "Sampai " . date('d M Y', strtotime($promo['tanggal_selesai']));
+                                        } else {
+                                            echo "Tidak ditentukan";
+                                        }
+                                        ?>
+                                    </div>
                                 </div>
 
-                                <div class="promo-cta">
-                                    <a href="hubungi.php" class="btn-promo">Hubungi Kami →</a>
-                                </div>
                             </div>
                         </div>
                     </div>

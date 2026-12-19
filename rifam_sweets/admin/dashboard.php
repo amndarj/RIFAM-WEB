@@ -146,4 +146,13 @@ $rows = $conn->query("
 
 <script src="../bootstrap/js/bootstrap.bundle.js"></script>
 </body>
+
+<footer>
+    <div class="container">
+        <h3>Rifam Sweets</h3>
+        <p>Bakery & sweets untuk setiap momen.</p>
+        <p class="mt-2">© 2026 Rifam Sweets</p>
+    </div>
+</footer>
+
 </html>
