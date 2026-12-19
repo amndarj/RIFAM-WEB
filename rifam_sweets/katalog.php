@@ -131,9 +131,33 @@ if ($kategoriDipilih > 0) {
                                 </div>
 
                                 <div class="modal-body">
-                                    <div class="detail-category"><?php echo htmlspecialchars($produk['kategori'] ?? ''); ?></div>
-                                    <h2 class="detail-product-name"><?php echo htmlspecialchars($produk['nama'] ?? ''); ?></h2>
-                                    <div class="detail-product-price">Rp <?php echo number_format($produk['harga'], 0, ',', '.'); ?></div>
+                                    <div class="detail-product-header">
+                                        <div class="detail-product-title">
+                                            <div class="detail-category">
+                                                <?php echo htmlspecialchars($produk['kategori'] ?? ''); ?>
+                                            </div>
+
+                                            <h2 class="detail-product-name">
+                                                <?php echo htmlspecialchars($produk['nama'] ?? ''); ?>
+                                            </h2>
+
+                                            <div class="detail-product-price">
+                                                Rp <?php echo number_format($produk['harga'], 0, ',', '.'); ?>
+                                            </div>
+                                        </div>
+
+                                        <div class="detail-product-image">
+                                            <?php if (!empty($produk['gambar']) && file_exists("image/" . $produk['gambar'])): ?>
+                                                <img
+                                                    src="image/<?php echo htmlspecialchars($produk['gambar']); ?>"
+                                                    alt="<?php echo htmlspecialchars($produk['nama']); ?>"
+                                                >
+                                            <?php else: ?>
+                                                <div class="catalog-no-image">Tidak ada gambar</div>
+                                            <?php endif; ?>
+                                        </div>
+                                    </div>
+
 
                                     <p class="detail-product-description">
                                         <?php echo nl2br(htmlspecialchars($produk['deskripsi'] ?? '')); ?>

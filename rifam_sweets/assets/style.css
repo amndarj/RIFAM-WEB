@@ -116,6 +116,11 @@ footer p { color: #e8f5e9; margin: 0; }
 .detail-category { display: inline-block; background-color: #e8f5e9; color: #1b5e20; border-radius: 18px; padding: 5px 10px; font-size: 10px; font-weight: 700; text-transform: uppercase; margin-bottom: 10px; }
 .detail-product-name { font-family: 'Poppins', sans-serif; color: #2f352f; font-size: 28px; font-weight: 700; margin-bottom: 6px; }
 .detail-product-price { color: #1b5e20; font-size: 20px; font-weight: 700; margin-bottom: 17px; }
+.detail-product-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 25px; margin-bottom: 5px; }
+.detail-product-title { flex: 1; min-width: 0; }
+.detail-product-image { width: 150px; height: 150px; flex-shrink: 0; border-radius: 12px; overflow: hidden; background-color: #f1f6f1; }
+.detail-product-image img { width: 100%; height: 100%; object-fit: cover; }
+.detail-product-image .catalog-no-image { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; text-align: center; font-size: 12px; }
 .detail-product-description { color: #66736a; font-size: 14px; line-height: 1.7; margin-bottom: 22px; }
 .detail-information { border-top: 1px solid #e4ebe5; }
 .detail-information-row { display: flex; justify-content: space-between; align-items: flex-start; gap: 25px; padding: 12px 0; border-bottom: 1px solid #e4ebe5; font-size: 14px; }
@@ -135,6 +140,7 @@ footer p { color: #e8f5e9; margin: 0; }
     .catalog-image-wrapper { height: 230px; }
     .catalog-product-name { font-size: 18px; }
     .detail-product-name { font-size: 24px; }
+    .detail-product-image { width: 110px; height: 110px; }
 }
 
 /* ================================================== PROMO PAGE ================================================== */ .promo-header { padding: 55px 0 35px; background-color: #fffdf7; }
