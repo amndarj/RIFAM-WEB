@@ -96,7 +96,7 @@ $promos = $conn->query("
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="../bootstrap/css/bootstrap.css">
-    <link rel="stylesheet" href="../assets/style.css?v=4">
+    <link rel="stylesheet" href="../assets/style.css?v=5">
 </head>
 <body class="admin-bg">
 
@@ -234,7 +234,7 @@ $promos = $conn->query("
                         <?php while ($p = $promos->fetch_assoc()): ?>
 
                             <tr>
-                                <td>
+                                <td data-label="Promo">
                                     <strong><?= htmlspecialchars($p["judul"] ?? "") ?></strong>
 
                                     <?php if (!empty($p["deskripsi"])): ?>
@@ -242,11 +242,11 @@ $promos = $conn->query("
                                     <?php endif; ?>
                                 </td>
 
-                                <td><?= htmlspecialchars($p["produk"]) ?></td>
+                                <td data-label="Produk"><?= htmlspecialchars($p["produk"]) ?></td>
 
-                                <td><?= htmlspecialchars($p["diskon"] ?: "-") ?></td>
+                                <td data-label="Diskon"><?= htmlspecialchars($p["diskon"] ?: "-") ?></td>
 
-                                <td>
+                                <td data-label="Periode">
                                     <?php if (!empty($p["tanggal_mulai"]) && !empty($p["tanggal_selesai"])): ?>
                                         <?= htmlspecialchars($p["tanggal_mulai"]) ?>
                                         s/d
@@ -260,7 +260,7 @@ $promos = $conn->query("
                                     <?php endif; ?>
                                 </td>
                                 
-                                <td>
+                                <td data-label="Status">
                                     <?php if ((int) $p["aktif"] === 1): ?>
                                         <span class="admin-status admin-status-ok">Aktif</span>
                                     <?php else: ?>
@@ -268,7 +268,7 @@ $promos = $conn->query("
                                     <?php endif; ?>
                                 </td>
 
-                                <td>
+                                <td data-label="Aksi">
                                     <div class="admin-table-actions">
                                         <a href="promos.php?id=<?= $p["id"] ?>">Edit</a>
                                         <a class="danger" href="promos.php?delete=<?= $p["id"] ?>" onclick="return confirm('Hapus promo ini?')">Hapus</a>

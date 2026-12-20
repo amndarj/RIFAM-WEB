@@ -20,7 +20,7 @@ $products = $conn->query("
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="../bootstrap/css/bootstrap.css">
-    <link rel="stylesheet" href="../assets/style.css?v=4">
+    <link rel="stylesheet" href="../assets/style.css?v=5">
 </head>
 <body class="admin-bg">
 
@@ -84,7 +84,7 @@ $products = $conn->query("
                         <?php while ($p = $products->fetch_assoc()): ?>
 
                             <tr>
-                                <td>
+                                <td data-label="Produk">
                                     <div class="admin-product-name">
                                         <?php if (!empty($p["gambar"])): ?>
                                             <img src="../image/<?= htmlspecialchars($p["gambar"]) ?>" alt="<?= htmlspecialchars($p["nama"]) ?>">
@@ -96,15 +96,15 @@ $products = $conn->query("
                                     </div>
                                 </td>
 
-                                <td><?= htmlspecialchars($p["kategori"]) ?></td>
+                                <td data-label="Kategori"><?= htmlspecialchars($p["kategori"]) ?></td>
 
-                                <td>
+                                <td data-label="Harga">
                                     Rp <?= number_format($p["harga"], 0, ",", ".") ?>
                                 </td>
 
-                                <td><?= (int) $p["ketersediaan"] ?></td>
+                                <td data-label="Stok"><?= (int) $p["ketersediaan"] ?></td>
 
-                                <td>
+                                <td data-label="Status">
                                     <?php if ((int) $p["ketersediaan"] > 0): ?>
                                         <span class="admin-status admin-status-ok">Tersedia</span>
                                     <?php else: ?>
@@ -112,7 +112,7 @@ $products = $conn->query("
                                     <?php endif; ?>
                                 </td>
 
-                                <td>
+                                <td data-label="Aksi">
                                     <div class="admin-table-actions">
                                         <a href="product_form.php?id=<?= $p["id"] ?>">Edit</a>
 

@@ -137,7 +137,7 @@ $categories = $conn->query("
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="../bootstrap/css/bootstrap.css">
-    <link rel="stylesheet" href="../assets/style.css?v=4">
+    <link rel="stylesheet" href="../assets/style.css?v=5">
 </head>
 <body class="admin-bg">
 
