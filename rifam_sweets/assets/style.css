@@ -647,41 +647,41 @@ footer p { font-size: 15px; font-weight: 400; }
     .section-title { font-size: 27px; line-height: 1.3; letter-spacing: -0.4px; margin-bottom: 12px; }
     .section-description { font-size: 13px; line-height: 1.6; margin-bottom: 25px; }
 
-/* PRODUK FAVORIT */
-.section .row:has(.product-card) { --bs-gutter-x: 12px; --bs-gutter-y: 14px; }
-.section .row:has(.product-card) > div { width: 50%; }
-.product-image { height: 145px; }
-.product-content { padding: 11px; }
-.product-category { font-size: 9px; margin-bottom: 6px; }
-.product-name { font-size: 13px; line-height: 1.35; margin-bottom: 6px; }
-.product-description { font-size: 10px; line-height: 1.5; min-height: 30px; }
-.product-price { font-size: 12px; margin-top: 10px; }
+    /* PRODUK FAVORIT */
+    .section .row:has(.product-card) { --bs-gutter-x: 12px; --bs-gutter-y: 14px; }
+    .section .row:has(.product-card) > div { width: 50%; }
+    .product-image { height: 145px; }
+    .product-content { padding: 11px; }
+    .product-category { font-size: 9px; margin-bottom: 6px; }
+    .product-name { font-size: 13px; line-height: 1.35; margin-bottom: 6px; }
+    .product-description { font-size: 10px; line-height: 1.5; min-height: 30px; }
+    .product-price { font-size: 12px; margin-top: 10px; }
 
-/* PROMO */
-.promo-section .row { --bs-gutter-x: 12px; --bs-gutter-y: 14px; }
-.promo-section .row > div { width: 100%; }
-.promo-image { height: 170px; }
-.promo-content { padding: 16px; }
-.promo-badge { font-size: 11px; padding: 5px 10px; margin-bottom: 9px; }
-.promo-title { font-size: 18px; line-height: 1.4; margin-bottom: 6px; }
-.promo-product { font-size: 13px; margin-bottom: 7px; }
-.promo-description { font-size: 12px; line-height: 1.5; }
+    /* PROMO */
+    .promo-section .row { --bs-gutter-x: 12px; --bs-gutter-y: 14px; }
+    .promo-section .row > div { width: 100%; }
+    .promo-image { height: 170px; }
+    .promo-content { padding: 16px; }
+    .promo-badge { font-size: 11px; padding: 5px 10px; margin-bottom: 9px; }
+    .promo-title { font-size: 18px; line-height: 1.4; margin-bottom: 6px; }
+    .promo-product { font-size: 13px; margin-bottom: 7px; }
+    .promo-description { font-size: 12px; line-height: 1.5; }
 
-/* TENTANG KAMI */
-.why-box { padding: 22px 15px; border-radius: 14px; }
-.why-icon { font-size: 32px; margin-bottom: 10px; }
-.why-box h3 { font-size: 17px; margin-bottom: 7px; }
-.why-box p { font-size: 12px; line-height: 1.5; }
+    /* TENTANG KAMI */
+    .why-box { padding: 22px 15px; border-radius: 14px; }
+    .why-icon { font-size: 32px; margin-bottom: 10px; }
+    .why-box h3 { font-size: 17px; margin-bottom: 7px; }
+    .why-box p { font-size: 12px; line-height: 1.5; }
 
-/* KONTAK */
-.contact-section { padding: 45px 0; }
-.contact-box { padding: 30px 18px; border-radius: 15px; }
-.contact-box h2 { font-size: 24px; line-height: 1.3; margin-bottom: 12px; }
-.contact-box p { font-size: 13px; line-height: 1.6; margin-bottom: 20px; }
-.contact-box .btn-yellow { font-size: 13px; padding: 11px 17px; }
+    /* KONTAK */
+    .contact-section { padding: 45px 0; }
+    .contact-box { padding: 30px 18px; border-radius: 15px; }
+    .contact-box h2 { font-size: 24px; line-height: 1.3; margin-bottom: 12px; }
+    .contact-box p { font-size: 13px; line-height: 1.6; margin-bottom: 20px; }
+    .contact-box .btn-yellow { font-size: 13px; padding: 11px 17px; }
 
-/* FOOTER */
-footer { padding: 28px 0; }
-footer h3 { font-size: 23px; }
-footer p { font-size: 12px; }
+    /* FOOTER */
+    footer { padding: 28px 0; }
+    footer h3 { font-size: 23px; }
+    footer p { font-size: 12px; }
 }
