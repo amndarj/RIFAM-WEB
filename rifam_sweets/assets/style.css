@@ -583,4 +583,104 @@ footer p { font-size: 15px; font-weight: 400; }
     .admin-table-wrap { padding: 12px; }
     .admin-brand { font-size: 21px; }
     .admin-current-image { flex-wrap: wrap; }
+/* ================================================== RESPONSIVE HUBUNGI KAMI - MOBILE ================================================== */
+@media (max-width: 576px) {
+
+    /* HERO */
+    .howto-hero { padding: 45px 0 35px; }
+    .howto-hero-grid { grid-template-columns: 1fr; gap: 28px; }
+    .howto-title { font-size: 32px; line-height: 1.2; letter-spacing: -0.7px; margin-bottom: 14px; }
+    .howto-description { font-size: 13px; line-height: 1.6; margin-bottom: 16px; }
+    .howto-highlight { padding: 24px; border-radius: 18px; }
+    .howto-highlight-top { margin-bottom: 15px; }
+    .howto-highlight h2 { font-size: 23px; }
+    .howto-highlight p { font-size: 12px; margin-bottom: 20px; }
+    .howto-mini-steps { gap: 8px; }
+    .howto-mini-steps span { width: 36px; height: 36px; }
+
+    /* LANGKAH PEMESANAN */
+    .process-section { padding: 25px 0 45px; }
+    .process-heading { flex-direction: column; align-items: flex-start; gap: 10px; margin-bottom: 22px; }
+    .process-heading h2 { font-size: 25px; line-height: 1.3; }
+    .process-heading p { font-size: 12px; line-height: 1.6; }
+    .process-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .process-grid::before { display: none; }
+    .process-card { min-height: 0; padding: 15px; border-radius: 12px; }
+    .process-card-top { margin-bottom: 17px; }
+    .process-icon { width: 40px; height: 40px; border-radius: 11px; font-size: 12px; }
+    .process-arrow { font-size: 15px; }
+    .process-card-number { font-size: 9px; margin-bottom: 6px; }
+    .process-card h3 { font-size: 15px; line-height: 1.4; margin-bottom: 7px; }
+    .process-card p { font-size: 11px; line-height: 1.6; }
+
+    /* CTA */
+    .howto-cta { margin-top: 30px; margin-bottom: 35px; padding: 28px 20px; border-radius: 15px; }
+    .howto-cta h2 { font-size: 25px; line-height: 1.3; }
+    .howto-cta p { font-size: 13px; line-height: 1.6; }
+    .howto-actions { gap: 15px; margin-top: 18px; }
+    .howto-actions .howto-link { font-size: 13px; }
+
+    /* FOOTER */
+    footer { padding: 28px 0; }
+    footer h3 { font-size: 23px; }
+    footer p { font-size: 12px; }
+}
+
+/* ================================================== BERANDA - RESPONSIVE ================================================== */
+
+@media (max-width: 576px) {
+
+    /* HERO */
+    .hero { min-height: 520px; background-position: center; }
+    .hero-content { padding: 65px 0 55px; }
+    .hero-badge { font-size: 10px; padding: 7px 12px; margin-bottom: 14px;}
+    .hero-small-title { font-size: 16px; margin-bottom: 10px; }
+    .hero-title { font-size: 38px; line-height: 1.1; margin-bottom: 16px; }
+    .hero-text { font-size: 14px; line-height: 1.6; margin-bottom: 22px; }
+    .hero-buttons { gap: 10px; }
+    .hero-buttons a { font-size: 13px; padding: 11px 17px; }
+
+    /* SECTION UMUM */
+    .section { padding: 55px 0; }
+    .section-label { font-size: 12px; margin-bottom: 7px; }
+    .section-title { font-size: 27px; line-height: 1.3; letter-spacing: -0.4px; margin-bottom: 12px; }
+    .section-description { font-size: 13px; line-height: 1.6; margin-bottom: 25px; }
+
+/* PRODUK FAVORIT */
+.section .row:has(.product-card) { --bs-gutter-x: 12px; --bs-gutter-y: 14px; }
+.section .row:has(.product-card) > div { width: 50%; }
+.product-image { height: 145px; }
+.product-content { padding: 11px; }
+.product-category { font-size: 9px; margin-bottom: 6px; }
+.product-name { font-size: 13px; line-height: 1.35; margin-bottom: 6px; }
+.product-description { font-size: 10px; line-height: 1.5; min-height: 30px; }
+.product-price { font-size: 12px; margin-top: 10px; }
+
+/* PROMO */
+.promo-section .row { --bs-gutter-x: 12px; --bs-gutter-y: 14px; }
+.promo-section .row > div { width: 100%; }
+.promo-image { height: 170px; }
+.promo-content { padding: 16px; }
+.promo-badge { font-size: 11px; padding: 5px 10px; margin-bottom: 9px; }
+.promo-title { font-size: 18px; line-height: 1.4; margin-bottom: 6px; }
+.promo-product { font-size: 13px; margin-bottom: 7px; }
+.promo-description { font-size: 12px; line-height: 1.5; }
+
+/* TENTANG KAMI */
+.why-box { padding: 22px 15px; border-radius: 14px; }
+.why-icon { font-size: 32px; margin-bottom: 10px; }
+.why-box h3 { font-size: 17px; margin-bottom: 7px; }
+.why-box p { font-size: 12px; line-height: 1.5; }
+
+/* KONTAK */
+.contact-section { padding: 45px 0; }
+.contact-box { padding: 30px 18px; border-radius: 15px; }
+.contact-box h2 { font-size: 24px; line-height: 1.3; margin-bottom: 12px; }
+.contact-box p { font-size: 13px; line-height: 1.6; margin-bottom: 20px; }
+.contact-box .btn-yellow { font-size: 13px; padding: 11px 17px; }
+
+/* FOOTER */
+footer { padding: 28px 0; }
+footer h3 { font-size: 23px; }
+footer p { font-size: 12px; }
 }
